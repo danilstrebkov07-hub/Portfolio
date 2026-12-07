@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио — AETHER</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Портфолио студии AETHER: кейсы NOVA, LUMI и ORBIT с описанием задач и решений.">
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .case-card { border-radius: 24px; overflow: hidden; position: relative; height: 310px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease; box-shadow: var(--shadow-soft); }
+        .case-card:hover { transform: translateY(-8px); box-shadow: 0 28px 55px rgba(17, 19, 26, 0.16); }
+        .case-dark { background: radial-gradient(circle at 80% 90%, #2d3869 0%, #0d101b 65%); color: #ffffff; }
+        .case-light { background: linear-gradient(160deg, #f3efe9 0%, #e5dfd5 100%); color: var(--text-primary); }
+        .case-title { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; position: relative; z-index: 2; }
+        .case-desc { font-size: 0.86rem; opacity: 0.78; max-width: 210px; position: relative; z-index: 2; }
+        .case-wave-art { position: absolute; bottom: -30px; right: -20px; width: 230px; height: 170px; border-radius: 50% 40% 60% 30%; background: linear-gradient(135deg, #5e78ff, #1b2240, #9fb2ff); filter: blur(1px); opacity: 0.85; transition: transform 0.6s ease; }
+        .case-card:hover .case-wave-art { transform: scale(1.1) rotate(-6deg); }
+        .case-product-art { position: absolute; bottom: 24px; right: 28px; width: 96px; height: 118px; border-radius: 16px 16px 22px 22px; background: linear-gradient(145deg, #ffffff, #dcd6cc); box-shadow: -10px 16px 28px rgba(80, 65, 45, 0.18); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; color: #7c7468; transition: transform 0.5s ease; }
+        .case-card:hover .case-product-art { transform: translateY(-8px) scale(1.05); }
+        .case-lens-art { position: absolute; bottom: -25px; right: -25px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #5c7cfa 0%, #1c223b 45%, #070910 80%); border: 6px solid rgba(255, 255, 255, 0.12); box-shadow: 0 0 40px rgba(79, 107, 255, 0.4); transition: transform 0.5s ease; }
+        .case-card:hover .case-lens-art { transform: scale(1.12); }
+        .case-tag { align-self: flex-start; padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px); position: relative; z-index: 2; }
+        .case-light .case-tag { background: rgba(17, 19, 26, 0.08); }
+
+        .portfolio-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px; }
+        .filter-pills { display: flex; gap: 6px; background: var(--bg-surface); padding: 6px; border-radius: 999px; border: 1px solid var(--border-light); max-width: 100%; flex-wrap: wrap; }
+        .filter-btn { border: none; background: transparent; padding: 8px 18px; border-radius: 999px; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: all 0.25s; }
+        .filter-btn.active { background: var(--text-primary); color: #ffffff; }
+        .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 20px; }
+        .placeholder-note { font-size: 0.85rem; color: var(--text-secondary); background: rgba(255,255,255,0.7); border: 1px dashed rgba(17,19,26,0.2); border-radius: 14px; padding: 12px 18px; }
+        @media (max-width: 920px) { .cases-grid { grid-template-columns: 1fr; } }
+
+    </style>
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="container">
+        <section class="page-hero">
+            <div class="crumbs"><a href="/">Главная</a> / Портфолио</div>
+            <h1 class="page-title">Портфолио</h1>
+            <p class="page-lead">Проекты, в которых мы соединяем айдентику, интерфейсы и 3D в цельный визуальный язык.</p>
+        </section>
+
+        <section class="section reveal">
+            <div class="portfolio-header">
+                <p class="placeholder-note">Кейсы показаны как примеры оформления</p>
+                <div class="filter-pills" role="group" aria-label="Фильтр кейсов">
+                    <button class="filter-btn active" type="button" data-filter="all">Все</button>
+                    <button class="filter-btn" type="button" data-filter="ai">AI и технологии</button>
+                    <button class="filter-btn" type="button" data-filter="brand">Брендинг</button>
+                </div>
+            </div>
+            <div class="cases-grid">
+                <a class="case-card case-dark" href="/case-nova.html" data-category="ai">
+                    <div>
+                        <div class="case-title">NOVA</div>
+                        <div class="case-desc">AI-платформа будущего</div>
+                    </div>
+                    <span class="case-tag">Смотреть кейс →</span>
+                    <div class="case-wave-art"></div>
+                </a>
+                <a class="case-card case-light" href="/case-lumi.html" data-category="brand">
+                    <div>
+                        <div class="case-title">LUMI</div>
+                        <div class="case-desc">Экосистема умного дома</div>
+                    </div>
+                    <span class="case-tag">Смотреть кейс →</span>
+                    <div class="case-product-art">LUMI</div>
+                </a>
+                <a class="case-card case-dark" href="/case-orbit.html" data-category="ai">
+                    <div>
+                        <div class="case-title">ORBIT</div>
+                        <div class="case-desc">Digital-экосистема</div>
+                    </div>
+                    <span class="case-tag">Смотреть кейс →</span>
+                    <div class="case-lens-art"></div>
+                </a>
+            </div>
+        </section>
+
+        <section class="cta-strip reveal">
+            <h2>Хотите такой же проект</h2>
+            <a class="pill-btn light" href="/contacts.html#order">Заказать проект<span class="pill-btn-orb"></span></a>
+        </section>
+        <script>
+            (function () {
+                var btns = document.querySelectorAll('.filter-btn');
+                var cards = document.querySelectorAll('.case-card');
+                btns.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        btns.forEach(function (b) { b.classList.remove('active'); });
+                        btn.classList.add('active');
+                        var f = btn.getAttribute('data-filter');
+                        cards.forEach(function (c) {
+                            c.style.display = (f === 'all' || c.getAttribute('data-category') === f) ? 'flex' : 'none';
+                        });
+                    });
+                });
+            })();
+        </script>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="/site.js"></script>
+</body>
+</html>

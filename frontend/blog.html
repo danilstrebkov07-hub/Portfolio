@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог — AETHER</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Практичные статьи студии AETHER о стоимости лендинга, выборе студии, прототипах, 3D-графике и подготовке брифа.">
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; background: var(--bg-surface); padding: 6px; border-radius: 22px; border: 1px solid var(--border-light); width: fit-content; max-width: 100%; margin-bottom: 26px; }
+        .filter-btn { border: none; background: transparent; padding: 8px 18px; border-radius: 999px; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: all 0.25s; }
+        .filter-btn:hover { color: var(--text-primary); }
+        .filter-btn.active { background: var(--text-primary); color: #fff; }
+        .blog-card { display: flex !important; flex-direction: column; }
+        .blog-card .tag { align-self: flex-start; margin-bottom: 14px; }
+        .blog-card[hidden] { display: none !important; }
+        .blog-card p { flex: 1; }
+        .blog-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-light); font-size: 0.8rem; color: var(--text-secondary); }
+        .blog-empty { color: var(--text-secondary); }
+        @media (max-width: 1060px) and (min-width: 921px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="container">
+        <section class="page-hero">
+            <div class="crumbs"><a href="/">Главная</a> / Блог</div>
+            <h1 class="page-title">Блог</h1>
+            <p class="page-lead">Практичные материалы о сайтах, лендингах и дизайне: как выбирать, готовиться и принимать решения.</p>
+        </section>
+
+        <section class="section">
+            <div class="filter-pills" role="group" aria-label="Фильтр по темам"><button type="button" class="filter-btn active" data-filter="all">Все</button><button type="button" class="filter-btn" data-filter="Стоимость">Стоимость</button><button type="button" class="filter-btn" data-filter="Выбор подрядчика">Выбор подрядчика</button><button type="button" class="filter-btn" data-filter="Дизайн">Дизайн</button><button type="button" class="filter-btn" data-filter="Процесс">Процесс</button><button type="button" class="filter-btn" data-filter="3D-графика">3D-графика</button><button type="button" class="filter-btn" data-filter="Подготовка">Подготовка</button></div>
+            <div class="grid-3 blog-grid reveal">
+                <a class="card blog-card" href="/blog-landing-cost.html" data-topic="Стоимость">
+                    <span class="tag">Стоимость</span>
+                    <h3>Сколько стоит лендинг и от чего зависит цена</h3>
+                    <p>Из чего складывается стоимость лендинга и какие решения влияют на бюджет сильнее всего.</p>
+                    <div class="blog-meta"><span>7 декабря 2026</span><span>5 минут</span></div>
+                </a>
+                <a class="card blog-card" href="/blog-choose-studio.html" data-topic="Выбор подрядчика">
+                    <span class="tag">Выбор подрядчика</span>
+                    <h3>Как выбрать студию для разработки сайта</h3>
+                    <p>На что смотреть при выборе студии: портфолио, процесс, договор и коммуникация.</p>
+                    <div class="blog-meta"><span>7 декабря 2026</span><span>6 минут</span></div>
+                </a>
+                <a class="card blog-card" href="/blog-good-landing.html" data-topic="Дизайн">
+                    <span class="tag">Дизайн</span>
+                    <h3>Из чего состоит хороший лендинг</h3>
+                    <p>Ключевые блоки продающей страницы и принципы, которые помогают посетителю дойти до заявки.</p>
+                    <div class="blog-meta"><span>7 декабря 2026</span><span>5 минут</span></div>
+                </a>
+                <a class="card blog-card" href="/blog-prototype.html" data-topic="Процесс">
+                    <span class="tag">Процесс</span>
+                    <h3>Зачем нужен прототип до дизайна</h3>
+                    <p>Что даёт прототип на раннем этапе и почему он помогает экономить время и нервы.</p>
+                    <div class="blog-meta"><span>7 декабря 2026</span><span>5 минут</span></div>
+                </a>
+                <a class="card blog-card" href="/blog-3d-on-site.html" data-topic="3D-графика">
+                    <span class="tag">3D-графика</span>
+                    <h3>Когда сайту нужна 3D-графика</h3>
+                    <p>В каких случаях трёхмерные сцены и объекты помогают сайту, а в каких только мешают.</p>
+                    <div class="blog-meta"><span>7 декабря 2026</span><span>6 минут</span></div>
+                </a>
+                <a class="card blog-card" href="/blog-brief.html" data-topic="Подготовка">
+                    <span class="tag">Подготовка</span>
+                    <h3>Как подготовить бриф на сайт</h3>
+                    <p>Структура брифа и вопросы, на которые стоит ответить до первого разговора со студией.</p>
+                    <div class="blog-meta"><span>7 декабря 2026</span><span>5 минут</span></div>
+                </a>
+            </div>
+        </section>
+
+        <section class="cta-strip reveal">
+            <h2>Обсудить проект</h2>
+            <a class="pill-btn light" href="/contacts.html#order">Обсудить проект<span class="pill-btn-orb"></span></a>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="/site.js"></script>
+    <script>
+        (function () {
+            var btns = document.querySelectorAll('.filter-btn');
+            var cards = document.querySelectorAll('.blog-card');
+            btns.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    btns.forEach(function (x) { x.classList.remove('active'); });
+                    b.classList.add('active');
+                    var f = b.getAttribute('data-filter');
+                    cards.forEach(function (c) {
+                        c.hidden = !(f === 'all' || c.getAttribute('data-topic') === f);
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

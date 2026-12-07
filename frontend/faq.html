@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вопросы и ответы — AETHER</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Ответы на частые вопросы о стоимости, сроках, процессе работы, правах и поддержке сайта в студии AETHER.">
+    <link rel="stylesheet" href="/site.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Сколько стоит лендинг?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Зависит от проекта: от объёма страницы, степени индивидуальности дизайна, анимации и интеграций. Оценка после брифа. Ориентиры по пакетам собраны на странице цен."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "От чего зависит итоговая цена?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "От числа экранов и сложности блоков, наличия готовых текстов и материалов, интерактива, 3D-графики, интеграций и срочности. Точная сумма фиксируется в договоре после согласования задачи."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как устроена оплата?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Условия оплаты и этапы фиксируются в договоре. Подробности зависят от проекта, оценка после брифа."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как быстро можно сделать сайт?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Срок зависит от проекта: от объёма, скорости согласований и готовности материалов. Оценка после брифа."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что может затянуть работу?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Чаще всего это поздние согласования, отсутствие текстов и фотографий, правки структуры после утверждения дизайна и новые задачи в процессе работы."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "С чего начинается работа?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "С заявки и короткого обсуждения задачи. Мы уточняем цели, аудиторию и ожидания, после чего готовим оценку и предложение по этапам."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужно ли готовить тексты и фотографии заранее?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Желательно, но не обязательно. Если материалов нет, мы поможем определить, что нужно подготовить, и обсудим варианты."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Сколько правок включено в работу?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Количество кругов правок обсуждается и фиксируется в договоре. Мы стараемся решать основные вопросы на этапе прототипа, чтобы позже правки были небольшими."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Кому принадлежит готовый сайт?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Условия передачи прав на дизайн и материалы прописываются в договоре. Уточняйте их до подписания, мы готовы обсудить любые вопросы."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Поддерживаете ли вы сайт после запуска?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, условия поддержки обсуждаются отдельно и зависят от проекта. Мы подскажем, что понадобится после запуска."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как вы работаете с персональными данными?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Данные из форм используются только для связи по заявке. Подробности описаны в политике конфиденциальности."
+      }
+    }
+  ]
+}
+    </script>
+    <style>
+        .faq-wrap { max-width: 860px; }
+        .faq-group { margin-bottom: 34px; }
+        .faq-group-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 14px; }
+        .faq-item { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 18px; box-shadow: var(--shadow-soft); margin-bottom: 12px; transition: border-color 0.3s, box-shadow 0.3s; }
+        .faq-item[open] { border-color: rgba(79, 107, 255, 0.3); box-shadow: var(--shadow-hover); }
+        .faq-item summary { list-style: none; cursor: pointer; padding: 18px 56px 18px 24px; font-weight: 600; font-size: 1rem; position: relative; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: ""; position: absolute; right: 24px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border-right: 2px solid var(--text-secondary); border-bottom: 2px solid var(--text-secondary); transform: rotate(45deg); transition: transform 0.3s; }
+        .faq-item[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+        .faq-item summary:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; border-radius: 18px; }
+        .faq-answer { padding: 0 24px 20px; }
+        .faq-answer p { color: #343947; font-size: 0.96rem; }
+        .faq-more { text-align: center; padding: 36px 28px; }
+        .faq-more h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
+        .faq-more p { color: var(--text-secondary); margin-bottom: 22px; }
+    </style>
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="container">
+        <section class="page-hero">
+            <div class="crumbs"><a href="/">Главная</a> / Вопросы и ответы</div>
+            <h1 class="page-title">Вопросы и ответы</h1>
+            <p class="page-lead">Коротко о стоимости, сроках, процессе работы и поддержке после запуска.</p>
+        </section>
+
+        <section class="section">
+            <div class="faq-wrap">
+            <div class="faq-group reveal">
+                <h2 class="faq-group-title">Стоимость и оплата</h2>
+                <details class="faq-item">
+                    <summary>Сколько стоит лендинг?</summary>
+                    <div class="faq-answer"><p>Зависит от проекта: от объёма страницы, степени индивидуальности дизайна, анимации и интеграций. Оценка после брифа. Ориентиры по пакетам собраны на странице цен.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>От чего зависит итоговая цена?</summary>
+                    <div class="faq-answer"><p>От числа экранов и сложности блоков, наличия готовых текстов и материалов, интерактива, 3D-графики, интеграций и срочности. Точная сумма фиксируется в договоре после согласования задачи.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Как устроена оплата?</summary>
+                    <div class="faq-answer"><p>Условия оплаты и этапы фиксируются в договоре. Подробности зависят от проекта, оценка после брифа.</p></div>
+                </details>
+            </div>
+            <div class="faq-group reveal">
+                <h2 class="faq-group-title">Сроки</h2>
+                <details class="faq-item">
+                    <summary>Как быстро можно сделать сайт?</summary>
+                    <div class="faq-answer"><p>Срок зависит от проекта: от объёма, скорости согласований и готовности материалов. Оценка после брифа.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Что может затянуть работу?</summary>
+                    <div class="faq-answer"><p>Чаще всего это поздние согласования, отсутствие текстов и фотографий, правки структуры после утверждения дизайна и новые задачи в процессе работы.</p></div>
+                </details>
+            </div>
+            <div class="faq-group reveal">
+                <h2 class="faq-group-title">Процесс</h2>
+                <details class="faq-item">
+                    <summary>С чего начинается работа?</summary>
+                    <div class="faq-answer"><p>С заявки и короткого обсуждения задачи. Мы уточняем цели, аудиторию и ожидания, после чего готовим оценку и предложение по этапам.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Нужно ли готовить тексты и фотографии заранее?</summary>
+                    <div class="faq-answer"><p>Желательно, но не обязательно. Если материалов нет, мы поможем определить, что нужно подготовить, и обсудим варианты.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Сколько правок включено в работу?</summary>
+                    <div class="faq-answer"><p>Количество кругов правок обсуждается и фиксируется в договоре. Мы стараемся решать основные вопросы на этапе прототипа, чтобы позже правки были небольшими.</p></div>
+                </details>
+            </div>
+            <div class="faq-group reveal">
+                <h2 class="faq-group-title">Права и поддержка</h2>
+                <details class="faq-item">
+                    <summary>Кому принадлежит готовый сайт?</summary>
+                    <div class="faq-answer"><p>Условия передачи прав на дизайн и материалы прописываются в договоре. Уточняйте их до подписания, мы готовы обсудить любые вопросы.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Поддерживаете ли вы сайт после запуска?</summary>
+                    <div class="faq-answer"><p>Да, условия поддержки обсуждаются отдельно и зависят от проекта. Мы подскажем, что понадобится после запуска.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary>Как вы работаете с персональными данными?</summary>
+                    <div class="faq-answer"><p>Данные из форм используются только для связи по заявке. Подробности описаны в политике конфиденциальности.</p></div>
+                </details>
+            </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="card faq-more reveal">
+                <h2>Не нашли ответ</h2>
+                <p>Напишите нам, и мы ответим на ваш вопрос лично.</p>
+                <a class="pill-btn" href="/contacts.html#order">Задать вопрос<span class="pill-btn-orb"></span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="/site.js"></script>
+</body>
+</html>

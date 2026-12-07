@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы — AETHER</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Отзывы клиентов студии AETHER. Публикуются после согласования с клиентами.">
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .review-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 20px; padding: 24px 26px; display: flex; align-items: flex-start; gap: 18px; box-shadow: var(--shadow-soft); }
+        .avatar-circle { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #4f6bff, #ff7a45); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.05rem; }
+        .review-quote { font-size: 0.95rem; color: var(--text-primary); margin-bottom: 10px; }
+        .review-author { font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; }
+        .stub { display: inline-block; padding: 4px 12px; border: 1px dashed rgba(79,107,255,0.55); border-radius: 10px; background: rgba(79,107,255,0.06); color: #3a4bb8; font-weight: 600; font-size: 0.88rem; }
+        .placeholder-note { font-size: 0.9rem; color: var(--text-secondary); background: rgba(255,255,255,0.7); border: 1px dashed rgba(17,19,26,0.2); border-radius: 14px; padding: 12px 18px; margin-bottom: 24px; }
+        .invite { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .invite p { max-width: 560px; }
+        @media (max-width: 920px) { .reviews-grid { grid-template-columns: 1fr; } .review-card { padding: 20px; } }
+
+    </style>
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="container">
+        <section class="page-hero">
+            <div class="crumbs"><a href="/">Главная</a> / Отзывы</div>
+            <h1 class="page-title">Отзывы</h1>
+            <p class="page-lead">Что говорят о работе с нами клиенты студии.</p>
+        </section>
+
+        <section class="section">
+            <p class="placeholder-note reveal">Здесь будут реальные отзывы клиентов после согласования публикации</p>
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    <div class="avatar-circle">[ИФ]</div>
+                    <div>
+                        <div class="review-quote"><span class="stub">[текст отзыва клиента]</span></div>
+                        <div class="review-author"><span class="stub">[имя, должность, компания]</span></div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="avatar-circle" style="background: linear-gradient(135deg, #8e54e9, #4776e6);">[ИФ]</div>
+                    <div>
+                        <div class="review-quote"><span class="stub">[текст отзыва клиента]</span></div>
+                        <div class="review-author"><span class="stub">[имя, должность, компания]</span></div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="avatar-circle" style="background: linear-gradient(135deg, #ff7a45, #f2a65a);">[ИФ]</div>
+                    <div>
+                        <div class="review-quote"><span class="stub">[текст отзыва клиента]</span></div>
+                        <div class="review-author"><span class="stub">[имя, должность, компания]</span></div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="avatar-circle" style="background: linear-gradient(135deg, #4776e6, #4f6bff);">[ИФ]</div>
+                    <div>
+                        <div class="review-quote"><span class="stub">[текст отзыва клиента]</span></div>
+                        <div class="review-author"><span class="stub">[имя, должность, компания]</span></div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="avatar-circle">[ИФ]</div>
+                    <div>
+                        <div class="review-quote"><span class="stub">[текст отзыва клиента]</span></div>
+                        <div class="review-author"><span class="stub">[имя, должность, компания]</span></div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="avatar-circle" style="background: linear-gradient(135deg, #8e54e9, #4776e6);">[ИФ]</div>
+                    <div>
+                        <div class="review-quote"><span class="stub">[текст отзыва клиента]</span></div>
+                        <div class="review-author"><span class="stub">[имя, должность, компания]</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section reveal">
+            <div class="card invite">
+                <div>
+                    <h3>Хотите оставить отзыв</h3>
+                    <p>Если мы уже работали вместе, напишите нам, и мы подскажем, как опубликовать ваш отзыв.</p>
+                </div>
+                <a class="pill-btn" href="/contacts.html">Написать нам<span class="pill-btn-orb"></span></a>
+            </div>
+        </section>
+
+        <section class="cta-strip reveal">
+            <h2>Начнём ваш проект</h2>
+            <a class="pill-btn light" href="/contacts.html#order">Заказать проект<span class="pill-btn-orb"></span></a>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="/site.js"></script>
+</body>
+</html>

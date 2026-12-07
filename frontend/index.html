@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER — студия дизайна лендингов и интерфейсов</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="AETHER проектирует и верстает лендинги, веб-интерфейсы и 3D-визуализацию для технологических компаний.">
+    <meta property="og:title" content="AETHER — студия дизайна лендингов и интерфейсов">
+    <meta property="og:description" content="Лендинги, интерфейсы и 3D-визуализация для технологических компаний.">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            --bg-main: #f5f6fa;
+            --bg-surface: #ffffff;
+            --bg-dark: #0e1017;
+            --text-primary: #11131a;
+            --text-secondary: #5c6274;
+            --accent-blue: #4f6bff;
+            --accent-purple: #9b51e0;
+            --accent-orange: #ff7a45;
+            --border-light: rgba(17, 19, 26, 0.08);
+            --shadow-soft: 0 20px 50px rgba(20, 25, 50, 0.06);
+            --shadow-hover: 0 30px 60px rgba(79, 107, 255, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Декоративные фоновые градиентные пятна */
+        .bg-aura {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+        }
+        .aura-1 {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, #7b93ff, #c98bff);
+            top: -150px;
+            right: -100px;
+        }
+        .aura-2 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, #ffb48a, #a29bfe);
+            top: 40%;
+            left: -180px;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Навигация */
+        header {
+            padding: 24px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            background: rgba(245, 246, 250, 0.78);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: 0.04em;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4f6bff, #ff7a45);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Кнопка-капсула со сферой как на референсе */
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: #14161f;
+            color: #ffffff;
+            border: none;
+            padding: 8px 10px 8px 24px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 12px 28px rgba(20, 22, 31, 0.2);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+            text-decoration: none;
+        }
+
+        .pill-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 18px 35px rgba(79, 107, 255, 0.28);
+        }
+
+        .pill-btn-orb {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffffff 0%, #98b4ff 35%, #5b46e8 70%, #ff7d4d 100%);
+            box-shadow: inset -3px -3px 8px rgba(0, 0, 0, 0.35), 0 0 12px rgba(124, 148, 255, 0.7);
+            transition: transform 0.5s ease;
+        }
+
+        .pill-btn:hover .pill-btn-orb {
+            transform: rotate(140deg) scale(1.08);
+        }
+
+        .pill-btn.light {
+            background: #ffffff;
+            color: var(--text-primary);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        /* HERO СЕКЦИЯ */
+        .hero {
+            padding: 50px 0 70px;
+            position: relative;
+        }
+
+        .hero-top-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* Стеклянный каркас окна браузера (Wireframe mockup как вверху слева на референсе) */
+        .wireframe-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 18px;
+            padding: 14px;
+            width: 280px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 34px;
+            transform: rotate(-2deg);
+            transition: transform 0.4s ease;
+        }
+
+        .wireframe-card:hover {
+            transform: rotate(0deg) translateY(-4px);
+        }
+
+        .wf-dots {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .wf-dots span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #d2d6e2;
+        }
+
+        .wf-body {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 8px;
+            height: 92px;
+        }
+
+        .wf-box {
+            border: 1px dashed #c6ccdc;
+            border-radius: 10px;
+            background: rgba(245, 247, 252, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wf-box::before, .wf-box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -10%;
+            width: 120%;
+            height: 1px;
+            background: rgba(198, 204, 220, 0.5);
+        }
+        .wf-box::before { transform: rotate(24deg); }
+        .wf-box::after { transform: rotate(-24deg); }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 4.6vw, 3.85rem);
+            font-weight: 800;
+            line-height: 1.18;
+            padding-top: 0.08em;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            max-width: 440px;
+            margin-bottom: 34px;
+        }
+
+        /* Интерактивный 3D Canvas с жидкими стеклянными сферами и лентами */
+        .hero-visual-stage {
+            position: relative;
+            height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #liquidCanvas {
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+
+        #liquidCanvas:active {
+            cursor: grabbing;
+        }
+
+        .stage-hint {
+            position: absolute;
+            bottom: 12px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-light);
+            pointer-events: none;
+        }
+
+        /* Секция "ЧТО МЫ ДЕЛАЕМ" + левая сфера */
+        .services-section {
+            padding: 40px 0 70px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .left-orb-showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .interactive-orb-wrapper {
+            width: 320px;
+            height: 320px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            cursor: pointer;
+        }
+
+        /* Реалистичная стеклянная сфера на CSS + динамический блик */
+        .glass-sphere {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            position: relative;
+            background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92) 0%, rgba(220, 232, 255, 0.35) 28%, rgba(92, 114, 255, 0.25) 60%, rgba(255, 130, 86, 0.35) 85%, rgba(255, 255, 255, 0.8) 100%);
+            box-shadow:
+                inset 16px 16px 35px rgba(255, 255, 255, 0.95),
+                inset -18px -22px 45px rgba(59, 77, 219, 0.45),
+                inset 10px -15px 35px rgba(255, 119, 68, 0.45),
+                0 35px 65px rgba(42, 57, 145, 0.16);
+            backdrop-filter: blur(8px);
+            overflow: hidden;
+            transition: transform 0.25s ease-out;
+            animation: floatSphere 6s ease-in-out infinite;
+        }
+
+        .sphere-core {
+            position: absolute;
+            inset: 22px;
+            border-radius: 50%;
+            background: conic-gradient(from 45deg, #4b6bff, #a362ff, #ff8b53, #5be3ff, #4b6bff);
+            filter: blur(18px);
+            opacity: 0.78;
+            animation: spinCore 10s linear infinite;
+            transform: scale(0.88);
+        }
+
+        .sphere-highlight {
+            position: absolute;
+            top: 22px;
+            left: 38px;
+            width: 90px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0));
+            transform: rotate(-32deg);
+        }
+
+        .floating-gem {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #748ffc, #d0bfff);
+            box-shadow: inset 3px 3px 6px rgba(255,255,255,0.8), 0 12px 24px rgba(79,107,255,0.25);
+            animation: floatGem 4.5s ease-in-out infinite alternate;
+        }
+        .gem-1 { top: 20px; left: 10px; transform: rotate(22deg); }
+        .gem-2 { bottom: 35px; right: 12px; width: 26px; height: 26px; background: linear-gradient(135deg, #ffa94d, #ff6b6b); animation-delay: 1.2s; }
+
+        @keyframes floatSphere {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+        @keyframes spinCore {
+            0% { transform: rotate(0deg) scale(0.86); }
+            50% { transform: rotate(180deg) scale(0.95); }
+            100% { transform: rotate(360deg) scale(0.86); }
+        }
+        @keyframes floatGem {
+            0% { transform: translateY(0) rotate(15deg); }
+            100% { transform: translateY(-15px) rotate(40deg); }
+        }
+
+        .sub-cta-note {
+            margin-top: 12px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        .section-heading {
+            font-size: 2.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 26px;
+        }
+
+        .service-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 22px;
+            padding: 26px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(79, 107, 255, 0.3);
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            max-width: 310px;
+        }
+
+        /* Мини 3D-иллюстрации внутри карточек услуг */
+        .service-3d-icon {
+            width: 110px;
+            height: 90px;
+            position: relative;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mini-orb-pair .orb-a {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffd8be, #a57bff 55%, #5162ff 100%);
+            box-shadow: 0 12px 24px rgba(114, 98, 255, 0.3);
+            transition: transform 0.4s ease;
+        }
+        .mini-orb-pair .orb-b {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff3bf, #ff922b 80%);
+            margin-left: -12px;
+            margin-top: -18px;
+            box-shadow: 0 10px 20px rgba(255, 146, 43, 0.3);
+            transition: transform 0.4s ease;
+        }
+        .service-card:hover .orb-a { transform: translate(-4px, 4px) scale(1.06); }
+        .service-card:hover .orb-b { transform: translate(6px, -6px) scale(1.1); }
+
+        .mini-phone-3d {
+            width: 56px;
+            height: 86px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #6983ff, #9b6bff);
+            transform: rotate(-16deg) skewY(6deg);
+            box-shadow: -8px 12px 22px rgba(79, 107, 255, 0.32), inset 2px 2px 5px rgba(255,255,255,0.7);
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: transform 0.4s ease;
+        }
+        .service-card:hover .mini-phone-3d {
+            transform: rotate(-8deg) translateY(-5px) scale(1.06);
+        }
+        .mini-phone-bar {
+            height: 10px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.55);
+        }
+        .mini-phone-card {
+            flex: 1;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Полоса статистики как на референсе */
+        .stats-bar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 32px 40px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 80px;
+        }
+
+        .stat-box h4 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-box p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Портфолио кейсы (NOVA, LUMI, ORBIT + отзыв) */
+        .portfolio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 10px;
+            background: var(--bg-surface);
+            padding: 6px;
+            border-radius: 999px;
+            border: 1px solid var(--border-light);
+        }
+
+        .filter-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .filter-btn.active {
+            background: var(--text-primary);
+            color: #ffffff;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+
+        .case-card {
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            height: 310px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .case-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 55px rgba(17, 19, 26, 0.16);
+        }
+
+        .case-dark {
+            background: radial-gradient(circle at 80% 90%, #2d3869 0%, #0d101b 65%);
+            color: #ffffff;
+        }
+
+        .case-light {
+            background: linear-gradient(160deg, #f3efe9 0%, #e5dfd5 100%);
+            color: var(--text-primary);
+        }
+
+        .case-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .case-desc {
+            font-size: 0.86rem;
+            opacity: 0.78;
+            max-width: 210px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Декоративные 3D-формы внутри кейсов */
+        .case-wave-art {
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+            width: 230px;
+            height: 170px;
+            border-radius: 50% 40% 60% 30%;
+            background: linear-gradient(135deg, #5e78ff, #1b2240, #9fb2ff);
+            filter: blur(1px);
+            opacity: 0.85;
+            transition: transform 0.6s ease;
+        }
+        .case-card:hover .case-wave-art {
+            transform: scale(1.1) rotate(-6deg);
+        }
+
+        .case-product-art {
+            position: absolute;
+            bottom: 24px;
+            right: 28px;
+            width: 96px;
+            height: 118px;
+            border-radius: 16px 16px 22px 22px;
+            background: linear-gradient(145deg, #ffffff, #dcd6cc);
+            box-shadow: -10px 16px 28px rgba(80, 65, 45, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #7c7468;
+            transition: transform 0.5s ease;
+        }
+        .case-card:hover .case-product-art {
+            transform: translateY(-8px) scale(1.05);
+        }
+
+        .case-lens-art {
+            position: absolute;
+            bottom: -25px;
+            right: -25px;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #5c7cfa 0%, #1c223b 45%, #070910 80%);
+            border: 6px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 40px rgba(79, 107, 255, 0.4);
+            transition: transform 0.5s ease;
+        }
+        .case-card:hover .case-lens-art {
+            transform: scale(1.12);
+        }
+
+        .case-tag {
+            align-self: flex-start;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            position: relative;
+            z-index: 2;
+        }
+        .case-light .case-tag {
+            background: rgba(17, 19, 26, 0.08);
+        }
+
+        /* Блок отзывов под кейсами */
+        .testimonials-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .review-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 22px 26px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .avatar-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #4f6bff, #ff7a45);
+            color: #fff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.05rem;
+        }
+
+        .review-quote {
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .review-author {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Нижний градиентный баннер CTA как на референсе */
+        .bottom-cta-banner {
+            border-radius: 28px;
+            padding: 64px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(125deg, #3c5bff 0%, #8e54e9 45%, #ff8243 85%, #5b7cfa 100%);
+            box-shadow: 0 30px 70px rgba(79, 107, 255, 0.25);
+            margin-bottom: 60px;
+        }
+
+        .banner-glass-wave {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(255,255,255,0.05));
+            top: -120px;
+            right: 10%;
+            filter: blur(4px);
+            pointer-events: none;
+        }
+
+        .bottom-cta-banner h2 {
+            color: #ffffff;
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Футер */
+        footer {
+            padding: 36px 0 50px;
+            border-top: 1px solid var(--border-light);
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1fr;
+            gap: 24px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        footer h5 {
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+        }
+
+        footer ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Модальное окно */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(14, 16, 23, 0.55);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 38px;
+            max-width: 460px;
+            width: 92%;
+            position: relative;
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.25);
+            transform: translateY(20px) scale(0.96);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.open .modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 22px;
+            background: #f1f3f9;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+            background: #f8f9fc;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            outline: none;
+        }
+        .modal-input:focus {
+            border-color: var(--accent-blue);
+            background: #ffffff;
+        }
+        .modal-input.invalid { border-color: #e5484d; }
+        select.modal-input { font-family: inherit; color: #14161f; cursor: pointer; }
+        textarea.modal-input { font-family: inherit; color: #14161f; }
+        .field-error {
+            color: #e5484d;
+            font-size: 0.78rem;
+            margin: -8px 0 10px 6px;
+            text-align: left;
+        }
+        .hp-field {
+            position: absolute !important;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Форма в CTA */
+        .cta-form {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 28px auto 0;
+            text-align: left;
+        }
+        .cta-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+        .cta-form .modal-input {
+            background: rgba(255, 255, 255, 0.88);
+            color: #14161f;
+            border-color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 14px;
+        }
+        .cta-form .modal-input::placeholder { color: #5b6073; }
+        .cta-form .modal-input:focus { background: #ffffff; }
+        .cta-form .field-error {
+            color: #fff;
+            background: rgba(229, 72, 77, 0.85);
+            border-radius: 8px;
+            padding: 2px 8px;
+            display: inline-block;
+            margin: -8px 0 10px 0;
+        }
+        .cta-form .pill-btn { margin-top: 4px; }
+
+        /* Аккаунты: шапка и секция регистрации */
+        .nav-actions { display: flex; align-items: center; gap: 14px; }
+        .nav-auth-link {
+            background: none;
+            border: none;
+            font: inherit;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 8px 4px;
+            transition: color 0.25s;
+        }
+        .nav-auth-link:hover { color: var(--text-primary); }
+        .nav-user { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+
+        .signup-section { padding: 20px 0 70px; }
+        .signup-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 28px;
+            box-shadow: var(--shadow-soft);
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .signup-card h2 { font-size: 2.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 14px; }
+        .signup-card .signup-lead { color: var(--text-secondary); max-width: 400px; }
+        .signup-card form { display: flex; flex-direction: column; }
+        .auth-tabs {
+            display: inline-flex;
+            gap: 6px;
+            background: var(--bg-main);
+            padding: 5px;
+            border-radius: 999px;
+            border: 1px solid var(--border-light);
+            margin-bottom: 20px;
+            align-self: flex-start;
+        }
+        .auth-tab {
+            border: none;
+            background: transparent;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .auth-tab.active { background: var(--text-primary); color: #fff; }
+        .auth-hint { font-size: 0.78rem; color: var(--text-secondary); margin: -6px 0 14px 6px; }
+        .account-box { text-align: left; }
+        .account-box h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+        .account-box p { color: var(--text-secondary); margin-bottom: 20px; }
+        [hidden] { display: none !important; }
+        @media (max-width: 920px) {
+            .signup-card { grid-template-columns: 1fr; padding: 28px; gap: 28px; }
+            .nav-actions .pill-btn { display: none; }
+        }
+
+        .consent-row { display: flex; gap: 10px; align-items: flex-start; font-size: 0.8rem; color: var(--text-secondary); margin: 2px 0 14px 4px; text-align: left; cursor: pointer; }
+        .consent-row input { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; accent-color: #14161f; }
+        .consent-row a { color: var(--accent-blue); }
+        .cta-form .consent-row { color: rgba(255,255,255,0.9); }
+        .cta-form .consent-row a { color: #fff; text-decoration: underline; }
+        footer a[href^="/privacy"], footer a[href^="/consent"], footer a[href^="/terms"] { text-decoration: underline; }
+
+        /* Toast */
+        .toast-host {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            pointer-events: none;
+        }
+        .toast {
+            max-width: 420px;
+            padding: 14px 22px;
+            border-radius: 16px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: #14161f;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast.success { background: linear-gradient(125deg, #3c5bff, #8e54e9); }
+        .toast.error { background: #14161f; border-left: 4px solid #e5484d; }
+
+        /* Анимация появления при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 920px) {
+            .hero-top-grid, .services-section {
+                grid-template-columns: 1fr;
+            }
+            .hero-visual-stage {
+                height: 380px;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .cases-grid, .testimonials-row {
+                grid-template-columns: 1fr;
+            }
+            footer {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .bottom-cta-banner { padding: 44px 18px; }
+            .cta-form-row { grid-template-columns: 1fr; gap: 0; }
+            .cta-form .pill-btn { width: 100%; justify-content: space-between; }
+            .toast-host { left: 12px; right: 12px; transform: none; bottom: 14px; }
+            .toast { max-width: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-aura aura-1"></div>
+    <div class="bg-aura aura-2"></div>
+
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="logo"><span class="logo-dot"></span> AETHER</a>
+            <ul class="nav-links">
+                <li><a href="/services.html">Услуги</a></li>
+                <li><a href="/pricing.html">Цены</a></li>
+                <li><a href="/portfolio.html">Портфолио</a></li>
+                <li><a href="/about.html">О студии</a></li>
+                <li><a href="/blog.html">Блог</a></li>
+                <li><a href="/contacts.html">Контакты</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="nav-user" id="navUser" hidden></span>
+                <a class="nav-auth-link" id="navCabinet" href="/account.html" hidden>Кабинет</a>
+                <button type="button" class="nav-auth-link" id="navLogin">Войти</button>
+                <button type="button" class="nav-auth-link" id="navLogout" hidden>Выйти</button>
+                <button class="pill-btn open-order-btn">
+                    Заказать лендинг
+                    <span class="pill-btn-orb"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-top-grid">
+                <div>
+                    <div class="wireframe-card" title="От прототипа до 3D-реализации">
+                        <div class="wf-dots"><span></span><span></span><span></span></div>
+                        <div class="wf-body">
+                            <div class="wf-box"></div>
+                            <div class="wf-box"></div>
+                        </div>
+                    </div>
+
+                    <h1 class="hero-title">Ваш бизнес заслуживает сильный сайт</h1>
+                    <p class="hero-subtitle">
+                        Мы объединяем искусственный интеллект, стратегию и 3D-дизайн, который меняет восприятие бренда и создает правила нового поколения.
+                    </p>
+                    <button class="pill-btn open-order-btn">
+                        Обсудить проект
+                        <span class="pill-btn-orb"></span>
+                    </button>
+                </div>
+
+                <div class="hero-visual-stage">
+                    <canvas id="liquidCanvas"></canvas>
+                    <div class="stage-hint">Потяните сферу или кликните для импульса</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЧТО МЫ ДЕЛАЕМ -->
+        <section class="services-section reveal" id="services">
+            <div class="left-orb-showcase">
+                <div class="interactive-orb-wrapper" id="tiltOrbBox">
+                    <div class="floating-gem gem-1"></div>
+                    <div class="glass-sphere" id="cssGlassSphere">
+                        <div class="sphere-core"></div>
+                        <div class="sphere-highlight"></div>
+                    </div>
+                    <div class="floating-gem gem-2"></div>
+                </div>
+
+                <button class="pill-btn open-order-btn">
+                    Заказать лендинг
+                    <span class="pill-btn-orb"></span>
+                </button>
+                <div class="sub-cta-note">Повысьте конверсию и доверие</div>
+            </div>
+
+            <div>
+                <h2 class="section-heading">Что мы делаем</h2>
+                <div class="service-cards">
+                    <div class="service-card">
+                        <div>
+                            <h3>Web-design</h3>
+                            <p>Создаем сайты, которые формируют премиальный визуальный образ и выделяют вас среди конкурентов.</p>
+                        </div>
+                        <div class="service-3d-icon mini-orb-pair">
+                            <div class="orb-a"></div>
+                            <div class="orb-b"></div>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div>
+                            <h3>UX/UI Продукты</h3>
+                            <p>Проектируем удобные цифровые интерфейсы и мобильные сервисы нового поколения с фокусом на метрики.</p>
+                        </div>
+                        <div class="service-3d-icon">
+                            <div class="mini-phone-3d">
+                                <div class="mini-phone-bar"></div>
+                                <div class="mini-phone-card"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТАТИСТИКА -->
+        <section class="stats-bar reveal" id="stats">
+            <div class="stat-box">
+                <h4 class="counter" data-target="150" data-suffix="+">0</h4>
+                <p>проектов</p>
+            </div>
+            <div class="stat-box">
+                <h4 class="counter" data-target="40" data-suffix="+">0</h4>
+                <p>брендов</p>
+            </div>
+            <div class="stat-box">
+                <h4 class="counter" data-target="12" data-suffix="">0</h4>
+                <p>стран</p>
+            </div>
+            <div class="stat-box">
+                <h4 class="counter" data-target="24" data-suffix="/7">0</h4>
+                <p>поддержка</p>
+            </div>
+            <div class="stat-box">
+                <h4 class="counter" data-target="98" data-suffix="%">0</h4>
+                <p>довольных клиентов</p>
+            </div>
+        </section>
+
+        <!-- ПОРТФОЛИО КЕЙСЫ -->
+        <section class="reveal" id="cases">
+            <div class="portfolio-header">
+                <h2 class="section-heading" style="margin-bottom: 0;">Избранные кейсы</h2>
+                <div class="filter-pills">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="ai">AI & Tech</button>
+                    <button class="filter-btn" data-filter="brand">Брендинг</button>
+                </div>
+            </div>
+
+            <div class="cases-grid">
+                <div class="case-card case-dark" data-category="ai" data-title="NOVA — AI-платформа будущего" data-details="Разработка айдентики, 3D-графики и высококонверсионного лендинга для нейросетевого стартапа. Рост заявок на 210%.">
+                    <div>
+                        <div class="case-title">NOVA</div>
+                        <div class="case-desc">AI-платформа будущего</div>
+                    </div>
+                    <span class="case-tag">Смотреть кейс →</span>
+                    <div class="case-wave-art"></div>
+                </div>
+
+                <div class="case-card case-light" data-category="brand" data-title="LUMI — Экосистема умного дома" data-details="Минималистичный продуктовый сайт с интерактивным 3D-конфигуратором устройств и плавными сценариями заказа.">
+                    <div>
+                        <div class="case-title">LUMI</div>
+                        <div class="case-desc">Будущее технологий в доме</div>
+                    </div>
+                    <span class="case-tag">Смотреть кейс →</span>
+                    <div class="case-product-art">LUMI</div>
+                </div>
+
+                <div class="case-card case-dark" data-category="ai" data-title="ORBIT — Digital-экосистема" data-details="Комплексный редизайн корпоративного портала и дизайн-система для международной технологической компании.">
+                    <div>
+                        <div class="case-title">ORBIT</div>
+                        <div class="case-desc">Digital-экосистема для технологической компании</div>
+                    </div>
+                    <span class="case-tag">Смотреть кейс →</span>
+                    <div class="case-lens-art"></div>
+                </div>
+            </div>
+
+            <!-- ОТЗЫВЫ -->
+            <div class="testimonials-row" id="reviews">
+                <div class="review-card">
+                    <div class="avatar-circle">ДВ</div>
+                    <div>
+                        <div class="review-quote">«Команда AETHER превзошла ожидания: конверсия выросла вдвое уже в первую неделю после запуска.»</div>
+                        <div class="review-author">Дмитрий Волков — CEO, ORBIT</div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="avatar-circle" style="background: linear-gradient(135deg, #8e54e9, #4776e6);">АС</div>
+                    <div>
+                        <div class="review-quote">«AETHER полностью погрузились в задачу и предложили дизайн, который превзошел все ожидания. Результат — на уровне мировых студий.»</div>
+                        <div class="review-author">Анна Смирнова — Маркетинг-директор, LUMI</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- РЕГИСТРАЦИЯ / ВХОД -->
+        <section class="signup-section reveal" id="signup">
+            <div class="signup-card">
+                <div>
+                    <h2>Личный кабинет</h2>
+                    <p class="signup-lead">Создайте аккаунт, чтобы отслеживать заявки и возвращаться к своим проектам.</p>
+                </div>
+
+                <div>
+                    <div id="authGuest">
+                        <div class="auth-tabs" role="tablist">
+                            <button type="button" class="auth-tab active" data-mode="register" role="tab">Регистрация</button>
+                            <button type="button" class="auth-tab" data-mode="login" role="tab">Вход</button>
+                        </div>
+                        <form id="authForm" novalidate>
+                            <input type="text" class="modal-input" name="name" id="authName" placeholder="Ваше имя" maxlength="100" autocomplete="name">
+                            <input type="email" class="modal-input" name="email" placeholder="Email" maxlength="254" autocomplete="email">
+                            <input type="password" class="modal-input" name="password" id="authPassword" placeholder="Пароль" maxlength="128" autocomplete="new-password">
+                            <div class="auth-hint" id="authHint">Минимум 8 символов, буквы и цифры</div>
+                            <label class="consent-row"><input type="checkbox" name="consent"> <span>Согласен на <a href="/consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="/privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
+                <input type="text" class="hp-field" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                            <button type="submit" class="pill-btn" id="authSubmit" style="width: 100%; justify-content: space-between;">
+                                Создать аккаунт
+                                <span class="pill-btn-orb"></span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="authUser" class="account-box" hidden>
+                        <h3 id="authUserName"></h3>
+                        <p id="authUserEmail"></p>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <a class="pill-btn" href="/account.html">
+                                Личный кабинет
+                                <span class="pill-btn-orb"></span>
+                            </a>
+                            <button type="button" class="pill-btn light" id="authLogoutBtn" style="box-shadow: 0 0 0 1px rgba(17,19,26,0.12) inset; color: var(--text-primary);">
+                                Выйти
+                                <span class="pill-btn-orb"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- НИЖНИЙ CTA БАННЕР -->
+        <section class="bottom-cta-banner reveal">
+            <div class="banner-glass-wave"></div>
+            <h2>Готовы вывести ваш бренд на новый уровень?</h2>
+            <button class="pill-btn light open-order-btn" style="position: relative; z-index: 2;">
+                Заказать лендинг
+                <span class="pill-btn-orb"></span>
+            </button>
+            <form id="ctaForm" class="lead-form cta-form" novalidate>
+                <div class="cta-form-row">
+                    <input type="text" class="modal-input" name="name" placeholder="Ваше имя" maxlength="100" autocomplete="name">
+                    <input type="text" class="modal-input" name="contact" placeholder="Telegram или телефон" maxlength="150" autocomplete="off">
+                    <select class="modal-input" name="project_type" aria-label="Тип проекта">
+                        <option value="Лендинг">Лендинг</option>
+                        <option value="Сайт">Сайт</option>
+                        <option value="UX/UI-продукт">UX/UI-продукт</option>
+                        <option value="3D-визуализация">3D-визуализация</option>
+                        <option value="Другое">Другое</option>
+                    </select>
+                </div>
+                <label class="consent-row"><input type="checkbox" name="consent"> <span>Согласен на <a href="/consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="/privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
+                <input type="text" class="hp-field" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button type="submit" class="pill-btn light">
+                    Отправить заявку
+                    <span class="pill-btn-orb"></span>
+                </button>
+            </form>
+        </section>
+
+        <!-- ФУТЕР -->
+        <footer>
+            <div>
+                <a href="#" class="logo"><span class="logo-dot"></span> AETHER</a>
+                <p style="margin-top: 10px;">© 2026 AETHER Studio. Цифровой дизайн и 3D-разработка.</p>
+            </div>
+            <div>
+                <h5>Услуги</h5>
+                <ul>
+                    <li><a href="/services.html#web-design">Web-design</a></li>
+                    <li><a href="/services.html#ux-ui">UX/UI интерфейсы</a></li>
+                    <li><a href="/services.html#3d">3D-визуализация</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Навигация</h5>
+                <ul>
+                    <li><a href="/portfolio.html">Портфолио</a></li>
+                    <li><a href="/about.html">О студии</a></li>
+                    <li><a href="/process.html">Как мы работаем</a></li>
+                    <li><a href="/reviews.html">Отзывы</a></li>
+                    <li><a href="/blog.html">Блог</a></li>
+                    <li><a href="/faq.html">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Контакты</h5>
+                <ul>
+                    <li><a href="mailto:hello@aether.design">hello@aether.design</a></li>
+                    <li><a href="https://t.me/aether_studio">Telegram: @aether_studio</a></li>
+                    <li><a href="/contacts.html">Все контакты</a></li>
+                </ul>
+            </div>
+        <div style="grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--border-light); font-size: 0.8rem;">
+                <a href="/privacy.html">Политика конфиденциальности</a> · <a href="/consent.html">Согласие на обработку данных</a> · <a href="/terms.html">Оферта</a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ЗАЯВКИ И ПРОСМОТРА КЕЙСА -->
+    <div class="toast-host" id="toastHost" aria-live="polite" role="status"></div>
+
+    <div class="modal-backdrop" id="mainModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h3 id="modalTitle" style="font-size: 1.5rem; font-weight: 800; margin-bottom: 10px;">Заказать лендинг</h3>
+            <p id="modalDesc" style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 22px;">
+                Оставьте контакты — мы подготовим концепцию и оценку вашего проекта в течение 24 часов.
+            </p>
+            <form id="orderForm" class="lead-form" novalidate>
+                <input type="text" class="modal-input" name="name" placeholder="Ваше имя" maxlength="100" autocomplete="name">
+                <input type="text" class="modal-input" name="contact" placeholder="Telegram или телефон" maxlength="150" autocomplete="off">
+                <select class="modal-input" name="project_type" aria-label="Тип проекта">
+                    <option value="Лендинг">Лендинг</option>
+                    <option value="Сайт">Сайт</option>
+                    <option value="UX/UI-продукт">UX/UI-продукт</option>
+                    <option value="3D-визуализация">3D-визуализация</option>
+                    <option value="Другое">Другое</option>
+                </select>
+                <textarea class="modal-input" id="orderMessage" name="message" rows="3" maxlength="2000" placeholder="Расскажите о проекте (необязательно)" style="resize: vertical;"></textarea>
+                <label class="consent-row"><input type="checkbox" name="consent"> <span>Согласен на <a href="/consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="/privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
+                <input type="text" class="hp-field" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button type="submit" class="pill-btn" style="width: 100%; justify-content: space-between;">
+                    Отправить заявку
+                    <span class="pill-btn-orb"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 1. ИНТЕРАКТИВНЫЙ CANVAS С ЖИДКИМИ 3D-ЛЕНТАМИ И СТЕКЛЯННОЙ СФЕРОЙ (HERO)
+        const canvas = document.getElementById('liquidCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            width = canvas.width = rect.width * window.devicePixelRatio;
+            height = canvas.height = rect.height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const orb = {
+            x: 0,
+            y: 0,
+            baseX: 0,
+            baseY: 0,
+            vx: 0,
+            vy: 0,
+            radius: 125,
+            dragging: false
+        };
+
+        function resetOrbPos() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            orb.baseX = rect.width * 0.54;
+            orb.baseY = rect.height * 0.54;
+            if (!orb.x) {
+                orb.x = orb.baseX;
+                orb.y = orb.baseY;
+            }
+        }
+        resetOrbPos();
+        window.addEventListener('resize', resetOrbPos);
+
+        let time = 0;
+        let pulseWave = 0;
+
+        canvas.addEventListener('mousedown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+            const dist = Math.hypot(mx - orb.x, my - orb.y);
+            if (dist < orb.radius + 20) {
+                orb.dragging = true;
+            } else {
+                pulseWave = 1;
+                orb.vx += (orb.x - mx) * 0.08;
+                orb.vy += (orb.y - my) * 0.08;
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!orb.dragging) return;
+            const rect = canvas.getBoundingClientRect();
+            orb.x = e.clientX - rect.left;
+            orb.y = e.clientY - rect.top;
+            orb.vx = 0;
+            orb.vy = 0;
+        });
+
+        window.addEventListener('mouseup', () => {
+            orb.dragging = false;
+        });
+
+        function drawLiquidScene() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+            time += 0.025;
+
+            // Пружинная физика возврата сферы
+            if (!orb.dragging) {
+                const targetX = orb.baseX + Math.sin(time * 0.8) * 14;
+                const targetY = orb.baseY + Math.cos(time * 0.6) * 16;
+                orb.vx += (targetX - orb.x) * 0.04;
+                orb.vy += (targetY - orb.y) * 0.04;
+                orb.vx *= 0.86;
+                orb.vy *= 0.86;
+                orb.x += orb.vx;
+                orb.y += orb.vy;
+            }
+
+            // 1. Рисуем переливающуюся 3D-ленту сверху (как на референсе)
+            for (let layer = 0; layer < 5; layer++) {
+                ctx.beginPath();
+                const offset = layer * 14;
+                for (let i = 0; i <= 40; i++) {
+                    const t = i / 40;
+                    const px = w * 0.15 + t * (w * 0.85);
+                    const py = h * 0.16 + Math.sin(t * 4.5 + time + layer * 0.35) * (35 + t * 25) + offset;
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                const grad = ctx.createLinearGradient(w * 0.2, 0, w, h * 0.3);
+                grad.addColorStop(0, 'rgba(130, 160, 255, 0.1)');
+                grad.addColorStop(0.45, 'rgba(85, 108, 255, 0.75)');
+                grad.addColorStop(0.75, 'rgba(168, 85, 247, 0.8)');
+                grad.addColorStop(1, 'rgba(255, 122, 69, 0.85)');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 22 - layer * 2.5;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            }
+
+            // 2. Внешняя тень стеклянной сферы
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(orb.x, orb.y + 18, orb.radius * 0.92, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(65, 85, 210, 0.14)';
+            ctx.filter = 'blur(22px)';
+            ctx.fill();
+            ctx.restore();
+
+            // 3. Основная стеклянная сфера с внутренними цветными потоками
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
+            ctx.clip();
+
+            // Базовая прозрачная основа сферы
+            const baseGrad = ctx.createRadialGradient(
+                orb.x - orb.radius * 0.35, orb.y - orb.radius * 0.35, 10,
+                orb.x, orb.y, orb.radius
+            );
+            baseGrad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+            baseGrad.addColorStop(0.45, 'rgba(225, 236, 255, 0.65)');
+            baseGrad.addColorStop(0.85, 'rgba(120, 145, 255, 0.5)');
+            baseGrad.addColorStop(1, 'rgba(255, 255, 255, 0.9)');
+            ctx.fillStyle = baseGrad;
+            ctx.fillRect(orb.x - orb.radius, orb.y - orb.radius, orb.radius * 2, orb.radius * 2);
+
+            // Внутренние жидкие волны (синий, фиолетовый, оранжевый)
+            const blobs = [
+                { color: 'rgba(66, 99, 255, 0.72)', rx: 0.45, ry: 0.35, speed: 1.1, r: 78 },
+                { color: 'rgba(255, 125, 65, 0.75)', rx: -0.35, ry: 0.3, speed: 0.9, r: 65 },
+                { color: 'rgba(155, 81, 224, 0.68)', rx: 0.2, ry: -0.4, speed: 1.3, r: 70 }
+            ];
+
+            blobs.forEach((b, idx) => {
+                const bx = orb.x + Math.cos(time * b.speed + idx) * (orb.radius * b.rx);
+                const by = orb.y + Math.sin(time * b.speed + idx * 1.5) * (orb.radius * b.ry);
+                const g = ctx.createRadialGradient(bx, by, 5, bx, by, b.r);
+                g.addColorStop(0, b.color);
+                g.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Стеклянный блик сверху слева
+            ctx.beginPath();
+            ctx.ellipse(orb.x - orb.radius * 0.36, orb.y - orb.radius * 0.38, 42, 20, -0.6, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.fill();
+
+            // Внутренняя обводка стекла
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.beginPath();
+            ctx.arc(orb.x, orb.y, orb.radius - 2, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            // 4. Парящие мелкие сферы и кристаллы вокруг
+            const satellites = [
+                { dx: -145, dy: -65, r: 14, c1: '#ffffff', c2: '#748ffc' },
+                { dx: 138, dy: 45, r: 18, c1: '#ffd8a8', c2: '#7950f2' },
+                { dx: -115, dy: 110, r: 10, c1: '#ffffff', c2: '#ff8787' }
+            ];
+
+            satellites.forEach((s, i) => {
+                const sx = orb.x + s.dx + Math.sin(time + i) * 8;
+                const sy = orb.y + s.dy + Math.cos(time * 1.2 + i) * 10;
+                const sg = ctx.createRadialGradient(sx - s.r * 0.3, sy - s.r * 0.3, 2, sx, sy, s.r);
+                sg.addColorStop(0, s.c1);
+                sg.addColorStop(1, s.c2);
+                ctx.beginPath();
+                ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = sg;
+                ctx.fill();
+            });
+
+            // Ударная волна при клике
+            if (pulseWave > 0) {
+                ctx.beginPath();
+                ctx.arc(orb.x, orb.y, orb.radius + (1 - pulseWave) * 90, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(79, 107, 255, ${pulseWave * 0.5})`;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                pulseWave -= 0.03;
+            }
+
+            requestAnimationFrame(drawLiquidScene);
+        }
+        drawLiquidScene();
+
+        // 2. ИНТЕРАКТИВНЫЙ 3D-НАКЛОН ЛЕВОЙ СФЕРЫ В БЛОКЕ УСЛУГ
+        const tiltBox = document.getElementById('tiltOrbBox');
+        const cssSphere = document.getElementById('cssGlassSphere');
+        tiltBox.addEventListener('mousemove', (e) => {
+            const rect = tiltBox.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            cssSphere.style.transform = `translate(${x * 24}px, ${y * 24}px) scale(1.04)`;
+        });
+        tiltBox.addEventListener('mouseleave', () => {
+            cssSphere.style.transform = '';
+        });
+
+        // 3. АНИМАЦИЯ СЧЕТЧИКОВ ПРИ ПОЯВЛЕНИИ НА ЭКРАНЕ
+        const counters = document.querySelectorAll('.counter');
+        let counted = false;
+
+        function runCounters() {
+            if (counted) return;
+            counted = true;
+            counters.forEach(counter => {
+                const target = +counter.dataset.target;
+                const suffix = counter.dataset.suffix || '';
+                let current = 0;
+                const step = Math.max(1, Math.ceil(target / 45));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target || !isFinite(target)) {
+                        counter.textContent = target + suffix;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = current + suffix;
+                    }
+                }, 28);
+            });
+        }
+
+        // Гарантированно показать итоговые значения (фолбэк)
+        function setFinalCounters() {
+            counters.forEach(c => { c.textContent = (c.dataset.target || '0') + (c.dataset.suffix || ''); });
+        }
+
+        // 4. SCROLL REVEAL
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.id === 'stats') runCounters();
+                }
+            });
+        }, { threshold: 0.05, rootMargin: '0px 0px -5% 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Отдельный надёжный запуск счётчиков для #stats
+        (function initStatsCounters() {
+            const statsEl = document.getElementById('stats');
+            if (!statsEl) { setFinalCounters(); return; }
+            const inView = () => {
+                const r = statsEl.getBoundingClientRect();
+                return r.top < window.innerHeight && r.bottom > 0;
+            };
+            if ('IntersectionObserver' in window) {
+                const statsObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            runCounters();
+                            statsObserver.disconnect();
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+                statsObserver.observe(statsEl);
+            }
+            // Уже в зоне видимости при загрузке
+            if (inView()) runCounters();
+            // Запасной вариант: по скроллу
+            const onScroll = () => {
+                if (counted) { window.removeEventListener('scroll', onScroll); return; }
+                if (inView()) { runCounters(); window.removeEventListener('scroll', onScroll); }
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            // Не оставляем нули, если анимация так и не стартовала
+            setTimeout(() => { if (!counted) { counted = true; setFinalCounters(); } }, 4000);
+        })();
+
+        // 5. ФИЛЬТРАЦИЯ КЕЙСОВ
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const caseCards = document.querySelectorAll('.case-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                caseCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 6. МОДАЛЬНОЕ ОКНО ДЛЯ ЗАЯВКИ И ДЕТАЛЕЙ КЕЙСА
+        const modal = document.getElementById('mainModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+
+        document.querySelectorAll('.open-order-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                modalTitle.textContent = 'Заказать лендинг';
+                modalDesc.textContent = 'Оставьте контакты — мы подготовим концепцию и оценку вашего проекта в течение 24 часов.';
+                document.getElementById('orderMessage').value = '';
+                modal.classList.add('open');
+            });
+        });
+
+        caseCards.forEach(card => {
+            card.addEventListener('click', () => {
+                modalTitle.textContent = card.dataset.title;
+                modalDesc.textContent = card.dataset.details + ' Хотите похожий результат для вашего проекта?';
+                document.getElementById('orderMessage').value = 'Интересует проект как кейс: ' + card.dataset.title;
+                modal.classList.add('open');
+            });
+        });
+
+        document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('open');
+        });
+
+        // 7. TOAST-УВЕДОМЛЕНИЯ
+        const toastHost = document.getElementById('toastHost');
+        function showToast(text, type) {
+            const t = document.createElement('div');
+            t.className = 'toast ' + (type === 'error' ? 'error' : 'success');
+            t.textContent = text;
+            toastHost.appendChild(t);
+            requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('show')));
+            setTimeout(() => {
+                t.classList.remove('show');
+                setTimeout(() => t.remove(), 400);
+            }, 4500);
+        }
+
+        // 8. ОТПРАВКА ЗАЯВОК НА /api/leads
+        function detailToString(detail) {
+            if (detail == null) return '';
+            if (typeof detail === 'string') return detail;
+            if (Array.isArray(detail)) {
+                return detail.map(d => {
+                    if (typeof d === 'string') return d;
+                    if (d && d.msg) {
+                        const loc = Array.isArray(d.loc) ? d.loc.filter(x => x !== 'body').join('.') : '';
+                        return loc ? loc + ': ' + d.msg : d.msg;
+                    }
+                    return detailToString(d);
+                }).join('; ');
+            }
+            if (typeof detail === 'object') {
+                if (detail.msg) return String(detail.msg);
+                try { return JSON.stringify(detail); } catch (_) { return String(detail); }
+            }
+            return String(detail);
+        }
+
+        function setFieldError(input, msg) {
+            let err = input.nextElementSibling;
+            if (!err || !err.classList.contains('field-error')) {
+                err = document.createElement('div');
+                err.className = 'field-error';
+                input.insertAdjacentElement('afterend', err);
+            }
+            err.textContent = msg || '';
+            input.classList.toggle('invalid', !!msg);
+        }
+
+        async function submitLead(form) {
+            const nameEl = form.querySelector('[name="name"]');
+            const contactEl = form.querySelector('[name="contact"]');
+            const typeEl = form.querySelector('[name="project_type"]');
+            const msgEl = form.querySelector('[name="message"]');
+            const hpEl = form.querySelector('[name="honeypot"]');
+            const btn = form.querySelector('button[type="submit"]');
+
+            const payload = {
+                name: nameEl.value.trim(),
+                contact: contactEl.value.trim(),
+                project_type: typeEl ? typeEl.value : '',
+                message: msgEl ? msgEl.value.trim() : '',
+                honeypot: hpEl ? hpEl.value : ''
+            };
+
+            setFieldError(nameEl, '');
+            setFieldError(contactEl, '');
+            let valid = true;
+            if (!payload.name) { setFieldError(nameEl, 'Укажите имя'); valid = false; }
+            if (payload.contact.length < 5) { setFieldError(contactEl, 'Контакт — минимум 5 символов'); valid = false; }
+            const consentEl = form.querySelector('[name="consent"]');
+            if (consentEl && !consentEl.checked) { showToast('Нужно согласие на обработку персональных данных', 'error'); return; }
+            if (!valid) { showToast('Проверьте заполнение полей формы', 'error'); return; }
+
+            const label = Array.from(btn.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
+            const originalText = label ? label.textContent : '';
+            if (label) label.textContent = 'Отправка... ';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/leads', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                let data = null;
+                try { data = await res.json(); } catch (_) {}
+                if (res.status === 201) {
+                    showToast((data && data.message) || 'Заявка принята', 'success');
+                    form.reset();
+                    if (form.id === 'orderForm') modal.classList.remove('open');
+                } else {
+                    const msg = detailToString(data && data.detail) || ('Ошибка отправки (' + res.status + ')');
+                    showToast(msg, 'error');
+                }
+            } catch (err) {
+                showToast('Не удалось отправить заявку. Проверьте соединение и попробуйте снова', 'error');
+            } finally {
+                btn.disabled = false;
+                if (label) label.textContent = originalText;
+            }
+        }
+
+        document.querySelectorAll('form.lead-form').forEach(f => {
+            f.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitLead(f);
+            });
+        });
+
+        // 9. АККАУНТЫ: РЕГИСТРАЦИЯ, ВХОД, ВЫХОД
+        const authForm = document.getElementById('authForm');
+        const authGuest = document.getElementById('authGuest');
+        const authUser = document.getElementById('authUser');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authName = document.getElementById('authName');
+        const authPassword = document.getElementById('authPassword');
+        const authHint = document.getElementById('authHint');
+        const authSubmit = document.getElementById('authSubmit');
+        const navUser = document.getElementById('navUser');
+        const navLogin = document.getElementById('navLogin');
+        const navLogout = document.getElementById('navLogout');
+        let authMode = 'register';
+
+        function setAuthMode(mode) {
+            authMode = mode;
+            authTabs.forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+            const reg = mode === 'register';
+            authName.hidden = !reg;
+            authHint.hidden = !reg;
+            authPassword.autocomplete = reg ? 'new-password' : 'current-password';
+            authSubmit.firstChild.textContent = reg ? 'Создать аккаунт ' : 'Войти ';
+            authForm.querySelectorAll('.field-error').forEach(e => e.remove());
+            authForm.querySelectorAll('.invalid').forEach(e => e.classList.remove('invalid'));
+        }
+        authTabs.forEach(t => t.addEventListener('click', () => setAuthMode(t.dataset.mode)));
+
+        function renderUser(user) {
+            const logged = !!user;
+            authGuest.hidden = logged;
+            authUser.hidden = !logged;
+            navUser.hidden = !logged;
+            navLogout.hidden = !logged;
+            document.getElementById('navCabinet').hidden = !logged;
+            navLogin.hidden = logged;
+            if (logged) {
+                document.getElementById('authUserName').textContent = user.name;
+                document.getElementById('authUserEmail').textContent = user.email;
+                navUser.textContent = user.name;
+            }
+        }
+
+        async function authRequest(path, method, body) {
+            const res = await fetch(path, {
+                method: method,
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: body ? JSON.stringify(body) : undefined
+            });
+            let data = null;
+            try { data = await res.json(); } catch (_) {}
+            return { res: res, data: data };
+        }
+
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nameEl = authForm.querySelector('[name="name"]');
+            const emailEl = authForm.querySelector('[name="email"]');
+            const passEl = authForm.querySelector('[name="password"]');
+            const hpEl = authForm.querySelector('[name="honeypot"]');
+            const reg = authMode === 'register';
+
+            const name = nameEl.value.trim();
+            const email = emailEl.value.trim();
+            const password = passEl.value;
+
+            [nameEl, emailEl, passEl].forEach(el => setFieldError(el, ''));
+            let valid = true;
+            if (reg && !name) { setFieldError(nameEl, 'Укажите имя'); valid = false; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setFieldError(emailEl, 'Введите корректный email'); valid = false; }
+            if (reg) {
+                if (password.length < 8 || !/[A-Za-zА-Яа-яЁё]/.test(password) || !/\d/.test(password)) {
+                    setFieldError(passEl, 'Минимум 8 символов, буквы и цифры'); valid = false;
+                }
+            } else if (!password) {
+                setFieldError(passEl, 'Введите пароль'); valid = false;
+            }
+            const authConsent = authForm.querySelector('[name="consent"]');
+            if (reg && authConsent && !authConsent.checked) { showToast('Нужно согласие на обработку персональных данных', 'error'); return; }
+            if (!valid) { showToast('Проверьте заполнение полей формы', 'error'); return; }
+
+            const label = authSubmit.firstChild;
+            const originalText = label.textContent;
+            label.textContent = 'Отправка... ';
+            authSubmit.disabled = true;
+            try {
+                const body = reg ? { name: name, email: email, password: password, honeypot: hpEl.value }
+                                 : { email: email, password: password };
+                const { res, data } = await authRequest(reg ? '/api/auth/register' : '/api/auth/login', 'POST', body);
+                if (res.status === 201 || res.status === 200) {
+                    showToast((data && data.message) || (reg ? 'Аккаунт создан' : 'Вы вошли'), 'success');
+                    authForm.reset();
+                    renderUser(data && data.user);
+                } else {
+                    showToast(detailToString(data && data.detail) || ('Ошибка (' + res.status + ')'), 'error');
+                }
+            } catch (err) {
+                showToast('Не удалось связаться с сервером. Проверьте соединение и попробуйте снова', 'error');
+            } finally {
+                authSubmit.disabled = false;
+                label.textContent = originalText;
+            }
+        });
+
+        async function doLogout() {
+            try {
+                const { res, data } = await authRequest('/api/auth/logout', 'POST');
+                if (res.ok) {
+                    renderUser(null);
+                    showToast((data && data.message) || 'Вы вышли', 'success');
+                } else {
+                    showToast(detailToString(data && data.detail) || 'Не удалось выйти', 'error');
+                }
+            } catch (err) {
+                showToast('Не удалось связаться с сервером', 'error');
+            }
+        }
+        navLogout.addEventListener('click', doLogout);
+        document.getElementById('authLogoutBtn').addEventListener('click', doLogout);
+        navLogin.addEventListener('click', () => {
+            setAuthMode('login');
+            document.getElementById('signup').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Восстановление сессии при загрузке
+        setAuthMode('register');
+        authRequest('/api/auth/me', 'GET').then(({ res, data }) => {
+            if (res.ok && data && data.user) renderUser(data.user);
+        }).catch(() => {});
+    </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORBIT — AETHER</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Кейс ORBIT: Комплексный редизайн корпоративного портала и дизайн-система для международной технологической компании.">
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .case-card { border-radius: 24px; overflow: hidden; position: relative; height: 310px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease; box-shadow: var(--shadow-soft); }
+        .case-card:hover { transform: translateY(-8px); box-shadow: 0 28px 55px rgba(17, 19, 26, 0.16); }
+        .case-dark { background: radial-gradient(circle at 80% 90%, #2d3869 0%, #0d101b 65%); color: #ffffff; }
+        .case-light { background: linear-gradient(160deg, #f3efe9 0%, #e5dfd5 100%); color: var(--text-primary); }
+        .case-title { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; position: relative; z-index: 2; }
+        .case-desc { font-size: 0.86rem; opacity: 0.78; max-width: 210px; position: relative; z-index: 2; }
+        .case-wave-art { position: absolute; bottom: -30px; right: -20px; width: 230px; height: 170px; border-radius: 50% 40% 60% 30%; background: linear-gradient(135deg, #5e78ff, #1b2240, #9fb2ff); filter: blur(1px); opacity: 0.85; transition: transform 0.6s ease; }
+        .case-card:hover .case-wave-art { transform: scale(1.1) rotate(-6deg); }
+        .case-product-art { position: absolute; bottom: 24px; right: 28px; width: 96px; height: 118px; border-radius: 16px 16px 22px 22px; background: linear-gradient(145deg, #ffffff, #dcd6cc); box-shadow: -10px 16px 28px rgba(80, 65, 45, 0.18); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; color: #7c7468; transition: transform 0.5s ease; }
+        .case-card:hover .case-product-art { transform: translateY(-8px) scale(1.05); }
+        .case-lens-art { position: absolute; bottom: -25px; right: -25px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #5c7cfa 0%, #1c223b 45%, #070910 80%); border: 6px solid rgba(255, 255, 255, 0.12); box-shadow: 0 0 40px rgba(79, 107, 255, 0.4); transition: transform 0.5s ease; }
+        .case-card:hover .case-lens-art { transform: scale(1.12); }
+        .case-tag { align-self: flex-start; padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px); position: relative; z-index: 2; }
+        .case-light .case-tag { background: rgba(17, 19, 26, 0.08); }
+
+        .case-hero { border-radius: 28px; position: relative; overflow: hidden; min-height: 340px; padding: 44px; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: var(--shadow-soft); margin-bottom: 8px; }
+        .case-hero.case-dark { background: radial-gradient(circle at 80% 90%, #2d3869 0%, #0d101b 65%); color: #fff; }
+        .case-hero.case-light { background: linear-gradient(160deg, #f3efe9 0%, #e5dfd5 100%); color: var(--text-primary); }
+        .case-hero-name { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: 0.04em; position: relative; z-index: 2; }
+        .case-hero-sub { font-size: 1rem; opacity: 0.8; margin-top: 6px; max-width: 360px; position: relative; z-index: 2; }
+        .case-hero .case-wave-art { position: absolute; top: -40px; right: -30px; width: 460px; height: 320px; border-radius: 50% 40% 60% 30%; background: linear-gradient(135deg, #5e78ff, #1b2240, #9fb2ff); filter: blur(1px); opacity: 0.85; }
+        .case-hero .case-lens-art { position: absolute; top: -50px; right: -40px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #5c7cfa 0%, #1c223b 45%, #070910 80%); border: 10px solid rgba(255,255,255,0.12); box-shadow: 0 0 70px rgba(79,107,255,0.4); }
+        .case-hero .case-product-art { position: absolute; top: 40px; right: 60px; width: 170px; height: 210px; border-radius: 26px 26px 36px 36px; background: linear-gradient(145deg, #ffffff, #dcd6cc); box-shadow: -18px 26px 44px rgba(80,65,45,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; color: #7c7468; }
+        .case-hero .case-product-art::after { content: ""; position: absolute; left: -90px; bottom: 0; width: 80px; height: 110px; border-radius: 16px 16px 22px 22px; background: linear-gradient(145deg, #fff, #cfc8bc); box-shadow: -8px 12px 22px rgba(80,65,45,0.16); }
+        .case-lead { font-size: 1.05rem; color: var(--text-secondary); max-width: 720px; margin: 20px 0 0; }
+        .steps { counter-reset: step; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        .step-card { position: relative; padding-top: 70px; }
+        .step-card::before { counter-increment: step; content: counter(step); position: absolute; top: 24px; left: 28px; width: 34px; height: 34px; border-radius: 12px; background: linear-gradient(135deg, #4f6bff, #ff7a45); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+        .tags-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tags-row .tag { padding: 9px 18px; font-size: 0.85rem; background: #fff; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); }
+        .stub { display: block; margin-top: 4px; padding: 14px 18px; border: 1px dashed rgba(79,107,255,0.55); border-radius: 14px; background: rgba(79,107,255,0.06); color: #3a4bb8; font-weight: 600; font-size: 0.92rem; }
+        .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .case-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 8px; }
+        .case-nav a.card { padding: 22px 28px; }
+        .case-nav .dir { font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+        .case-nav .nm { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.04em; }
+        .case-nav .next { text-align: right; }
+        .case-nav .empty { visibility: hidden; }
+        @media (max-width: 920px) {
+            .steps, .result-grid, .case-nav { grid-template-columns: 1fr; }
+            .case-hero { padding: 28px; min-height: 300px; }
+            .case-hero .case-wave-art { width: 280px; height: 180px; top: -30px; }
+            .case-hero .case-lens-art { width: 190px; height: 190px; top: -40px; right: -30px; }
+            .case-hero .case-product-art { width: 100px; height: 124px; right: 30px; top: 28px; }
+            .case-hero .case-product-art::after { left: -55px; width: 46px; height: 66px; }
+            .case-nav .next { text-align: left; }
+            .case-nav .empty { display: none; }
+        }
+
+    </style>
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="container">
+        <section class="page-hero">
+            <div class="crumbs"><a href="/">Главная</a> / <a href="/portfolio.html">Портфолио</a> / ORBIT</div>
+            <h1 class="page-title">ORBIT — Digital-экосистема</h1>
+            <div class="case-hero case-dark reveal">
+                <div class="case-lens-art"></div>
+                <div class="case-hero-name">ORBIT</div>
+                <div class="case-hero-sub">Digital-экосистема</div>
+            </div>
+            <p class="case-lead">Комплексный редизайн корпоративного портала и дизайн-система для международной технологической компании.</p>
+        </section>
+
+        <section class="section reveal">
+            <h2 class="section-heading">Задача</h2>
+            <div class="card"><p>У международной технологической компании разрозненные сервисы и портал, который разрастался годами. Нужно было навести порядок: обновить внешний вид, упростить навигацию и создать единые правила для команд разных стран.</p></div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-heading reveal">Решение</h2>
+            <div class="steps">
+                <div class="card step-card reveal"><h3>Аудит портала</h3><p>Изучили структуру, контент и типовые сценарии пользователей, выделили главные проблемы.</p></div>
+                <div class="card step-card reveal"><h3>Новая архитектура</h3><p>Перестроили навигацию и страницы так, чтобы ключевые разделы находились без лишних поисков.</p></div>
+                <div class="card step-card reveal"><h3>Дизайн-система</h3><p>Собрали библиотеку компонентов, стили и правила применения для дизайнеров и разработчиков.</p></div>
+                <div class="card step-card reveal"><h3>Редизайн и внедрение</h3><p>Применили систему к страницам портала и описали, как команды могут развивать её дальше.</p></div>
+                </div>
+        </section>
+
+        <section class="section reveal">
+            <h2 class="section-heading">Что вошло в работу</h2>
+            <div class="tags-row"><span class="tag">Редизайн портала</span><span class="tag">Дизайн-система</span><span class="tag">UX/UI-дизайн</span><span class="tag">Брендинг</span></div>
+        </section>
+
+        <section class="section reveal">
+            <h2 class="section-heading">Результат</h2>
+            <div class="result-grid">
+                <div class="card"><h3>Ключевая метрика</h3><span class="stub">[результат проекта: подставьте реальную метрику]</span></div>
+                <div class="card"><h3>Скриншоты</h3><span class="stub">[скриншоты проекта: подставьте реальные изображения]</span></div>
+                <div class="card"><h3>Отзыв клиента</h3><span class="stub">[цитата клиента: подставьте реальный отзыв и согласуйте публикацию]</span></div>
+            </div>
+        </section>
+
+        <section class="section reveal">
+            <div class="case-nav">
+                <a class="card" href="/case-lumi.html"><div class="dir">← Предыдущий кейс</div><div class="nm">LUMI</div></a>
+                <a class="card next empty" aria-hidden="true" tabindex="-1" href="/portfolio.html"><div class="dir">&nbsp;</div><div class="nm">&nbsp;</div></a>
+            </div>
+        </section>
+
+        <section class="cta-strip reveal">
+            <h2>Обсудим ваш проект</h2>
+            <a class="pill-btn light" href="/contacts.html#order">Заказать проект<span class="pill-btn-orb"></span></a>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="/site.js"></script>
+</body>
+</html>

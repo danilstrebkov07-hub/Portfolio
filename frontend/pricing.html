@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цены — AETHER</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Ориентировочные цены студии AETHER на лендинги, сайты и UX/UI-продукты, калькулятор стоимости и форма заявки.">
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .note { font-size: 0.82rem; color: var(--text-secondary); margin-top: 14px; }
+        .plan { display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .plan-art { width: 64px; height: 64px; position: relative; margin-bottom: 14px; }
+        .plan-art .o1 { position: absolute; width: 44px; height: 44px; border-radius: 50%; left: 0; top: 10px; background: radial-gradient(circle at 30% 30%, #ffd8be, #a57bff 55%, #5162ff 100%); box-shadow: 0 10px 20px rgba(114, 98, 255, 0.3); }
+        .plan-art .o2 { position: absolute; width: 28px; height: 28px; border-radius: 50%; right: 4px; top: 0; background: radial-gradient(circle at 30% 30%, #fff3bf, #ff922b 80%); box-shadow: 0 8px 16px rgba(255, 146, 43, 0.3); }
+        .plan-art .ph { position: absolute; left: 12px; top: 0; width: 38px; height: 62px; border-radius: 11px; background: linear-gradient(145deg, #6983ff, #9b6bff); transform: rotate(-14deg) skewY(5deg); box-shadow: -6px 9px 16px rgba(79, 107, 255, 0.32), inset 2px 2px 4px rgba(255,255,255,0.7); }
+        .plan-price { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 2px; }
+        .plan-term { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; }
+        .plan ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; flex: 1; }
+        .plan li { position: relative; padding-left: 20px; font-size: 0.92rem; color: #343947; }
+        .plan li::before { content: ""; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #98b4ff 45%, #5b46e8); }
+        .plan .pill-btn { align-self: flex-start; }
+        .factors li { margin-bottom: 8px; }
+        .calc { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
+        .calc-result { border-radius: 22px; padding: 28px; color: #fff; background: linear-gradient(125deg, #3c5bff 0%, #8e54e9 55%, #ff8243 100%); box-shadow: 0 24px 50px rgba(79, 107, 255, 0.22); }
+        .calc-result .lbl { font-size: 0.85rem; opacity: 0.85; }
+        .calc-result .sum { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin: 8px 0 10px; letter-spacing: -0.02em; }
+        .calc-result .mark { font-size: 0.85rem; opacity: 0.9; margin-bottom: 18px; }
+        .calc-checks { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+        .calc-checks label { display: flex; gap: 10px; align-items: center; font-size: 0.95rem; }
+        .calc-checks input { accent-color: #14161f; width: 17px; height: 17px; }
+        .form-card { max-width: 760px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .form-card .pill-btn { margin-top: 20px; }
+        @media (max-width: 920px) {
+            .calc { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+        }
+        @media (max-width: 480px) { .nav-link-quiet { display: none; } .site-header .nav-right .pill-btn { padding-left: 16px; font-size: 0.78rem; } .site-header .logo { font-size: 1.1rem; } }
+    </style></head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="container">
+        <section class="page-hero">
+            <div class="crumbs"><a href="/">Главная</a> / Цены</div>
+            <h1 class="page-title">Цены</h1>
+            <p class="page-lead">Ориентировочные диапазоны по типам проектов. Точная оценка после брифа, потому что у каждой задачи свой объём.</p>
+        </section>
+
+        <section class="section">
+            <div class="grid-3">
+                <article class="card plan reveal">
+                    <div class="plan-art" aria-hidden="true"><span class="o1"></span><span class="o2"></span></div>
+                    <h3>Лендинг</h3>
+                    <div class="plan-price">от 60 000 ₽</div>
+                    <div class="plan-term">Срок: ориентировочно 2-4 недели</div>
+                    <ul>
+                        <li>Одностраничный сайт под одно предложение</li>
+                        <li>Прототип и дизайн десктопа и мобильной версии</li>
+                        <li>Адаптивная вёрстка</li>
+                        <li>Форма заявки и базовая настройка запуска</li>
+                    </ul>
+                    <a class="pill-btn" href="#order">Заказать<span class="pill-btn-orb"></span></a>
+                    <p class="note">Ориентировочно, точная оценка после брифа</p>
+                </article>
+                <article class="card plan reveal">
+                    <div class="plan-art" aria-hidden="true"><span class="o1"></span><span class="o2"></span></div>
+                    <h3>Сайт</h3>
+                    <div class="plan-price">от 150 000 ₽</div>
+                    <div class="plan-term">Срок: ориентировочно 5-8 недель</div>
+                    <ul>
+                        <li>Многостраничный корпоративный сайт</li>
+                        <li>Структура, прототип и единый стиль страниц</li>
+                        <li>Адаптивная вёрстка всех страниц</li>
+                        <li>Формы заявок и подготовка к наполнению</li>
+                    </ul>
+                    <a class="pill-btn" href="#order">Заказать<span class="pill-btn-orb"></span></a>
+                    <p class="note">Ориентировочно, точная оценка после брифа</p>
+                </article>
+                <article class="card plan reveal">
+                    <div class="plan-art" aria-hidden="true"><span class="ph"></span></div>
+                    <h3>UX/UI-продукт</h3>
+                    <div class="plan-price">от 250 000 ₽</div>
+                    <div class="plan-term">Срок: ориентировочно 6-12 недель</div>
+                    <ul>
+                        <li>Исследование сценариев и карта экранов</li>
+                        <li>Кликабельный прототип</li>
+                        <li>Дизайн экранов и дизайн-система</li>
+                        <li>Передача макетов разработке</li>
+                    </ul>
+                    <a class="pill-btn" href="#order">Заказать<span class="pill-btn-orb"></span></a>
+                    <p class="note">Ориентировочно, точная оценка после брифа</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-heading">От чего зависит стоимость</h2>
+            <div class="card reveal">
+                <ul class="factors" style="padding-left:20px;color:#343947">
+                    <li>Количество страниц и экранов, а также число уникальных шаблонов</li>
+                    <li>Наличие 3D-графики и сложность сцен</li>
+                    <li>Объём исследований и работа с текстами</li>
+                    <li>Сложность интерактива и анимации</li>
+                    <li>Срочность: сжатые сроки требуют отдельного ресурса</li>
+                    <li>Готовность материалов: фирменный стиль, тексты, изображения</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-heading">Калькулятор стоимости</h2>
+            <div class="calc reveal">
+                <div class="card">
+                    <label class="field-label" for="calcType" style="margin-top:0">Тип проекта</label>
+                    <select class="input" id="calcType">
+                        <option value="landing">Лендинг</option>
+                        <option value="site">Сайт</option>
+                        <option value="ux">UX/UI-продукт</option>
+                    </select>
+                    <label class="field-label" for="calcPages">Число страниц или экранов</label>
+                    <input class="input" id="calcPages" type="number" min="1" max="100" value="1" inputmode="numeric">
+                    <div class="calc-checks">
+                        <label><input type="checkbox" id="calc3d"> Нужна 3D-графика</label>
+                        <label><input type="checkbox" id="calcRush"> Срочный проект</label>
+                    </div>
+                </div>
+                <div class="calc-result" aria-live="polite">
+                    <div class="lbl">Итоговый диапазон</div>
+                    <div class="sum" id="calcSum">—</div>
+                    <div class="mark">Ориентировочно, точная оценка после брифа</div>
+                    <button type="button" class="pill-btn light" id="calcApply">Передать в заявку<span class="pill-btn-orb"></span></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="order" style="scroll-margin-top:110px">
+            <h2 class="section-heading">Оставить заявку</h2>
+            <form class="card form-card reveal" data-lead-form data-message-prefix="Страница: Цены" data-thanks="/thanks.html">
+                <div class="form-row">
+                    <div>
+                        <label class="field-label" for="fName" style="margin-top:0">Имя</label>
+                        <input class="input" id="fName" name="name" type="text" autocomplete="name">
+                    </div>
+                    <div>
+                        <label class="field-label" for="fContact" style="margin-top:0">Телефон или e-mail</label>
+                        <input class="input" id="fContact" name="contact" type="text" autocomplete="email">
+                    </div>
+                </div>
+                <label class="field-label" for="fType">Тип проекта</label>
+                <select class="input" id="fType" name="project_type">
+                    <option>Лендинг</option>
+                    <option>Сайт</option>
+                    <option>UX/UI-продукт</option>
+                    <option>3D-визуализация</option>
+                    <option>Другое</option>
+                </select>
+                <label class="field-label" for="fMsg">Сообщение</label>
+                <textarea class="input" id="fMsg" name="message" rows="5" placeholder="Коротко опишите задачу"></textarea>
+                <input class="hp" type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label class="consent">
+                    <input type="checkbox" name="consent">
+                    <span>Я даю <a href="/consent.html">согласие на обработку персональных данных</a> и принимаю <a href="/privacy.html">политику конфиденциальности</a></span>
+                </label>
+                <button type="submit" class="pill-btn">Отправить заявку<span class="pill-btn-orb"></span></button>
+            </form>
+        </section>
+
+        <section class="cta-strip reveal">
+            <h2>Не нашли свой случай, опишите задачу своими словами</h2>
+            <a class="pill-btn light" href="/contacts.html#order">Связаться со студией<span class="pill-btn-orb"></span></a>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="/site.js"></script>
+    <script>
+        (function () {
+            var BASE = { landing: [60000, 90000, 1], site: [150000, 220000, 5], ux: [250000, 380000, 8] };
+            var PAGE_STEP = { landing: [4000, 6000], site: [8000, 12000], ux: [10000, 16000] };
+            var NAMES = { landing: 'Лендинг', site: 'Сайт', ux: 'UX/UI-продукт' };
+            var $ = function (id) { return document.getElementById(id); };
+            var cur = null;
+
+            function fmt(n) { return Math.round(n / 1000) * 1000; }
+            function fmtStr(n) { return String(fmt(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
+
+            function calc() {
+                var t = $('calcType').value;
+                var pages = Math.max(1, Math.min(100, parseInt($('calcPages').value, 10) || 1));
+                var b = BASE[t];
+                var extra = Math.max(0, pages - b[2]);
+                var lo = b[0] + extra * PAGE_STEP[t][0];
+                var hi = b[1] + extra * PAGE_STEP[t][1];
+                if ($('calc3d').checked) { lo += 40000; hi += 90000; }
+                if ($('calcRush').checked) { lo *= 1.3; hi *= 1.4; }
+                cur = { type: t, pages: pages, d3: $('calc3d').checked, rush: $('calcRush').checked, lo: lo, hi: hi };
+                $('calcSum').textContent = fmtStr(lo) + ' – ' + fmtStr(hi) + '\u00a0₽';
+            }
+
+            ['calcType', 'calcPages', 'calc3d', 'calcRush'].forEach(function (id) {
+                $(id).addEventListener('input', calc);
+                $(id).addEventListener('change', calc);
+            });
+
+            $('calcApply').addEventListener('click', function () {
+                calc();
+                var sel = $('fType');
+                sel.value = cur.type === 'ux' ? 'UX/UI-продукт' : NAMES[cur.type];
+                $('fMsg').value = 'Расчёт из калькулятора: тип проекта: ' + NAMES[cur.type] +
+                    '; страниц или экранов: ' + cur.pages +
+                    '; 3D-графика: ' + (cur.d3 ? 'да' : 'нет') +
+                    '; срочность: ' + (cur.rush ? 'да' : 'нет') +
+                    '; ориентировочный диапазон: ' + fmtStr(cur.lo) + ' – ' + fmtStr(cur.hi) + ' ₽';
+                $('order').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            calc();
+        })();
+    </script>
+</body>
+</html>
