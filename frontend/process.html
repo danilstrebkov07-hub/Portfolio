@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как мы работаем — AETHER</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Как студия AETHER ведёт проект: от заявки и брифа до запуска и поддержки. Этапы, ориентировочные сроки и что нужно подготовить.">
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .timeline { position: relative; display: flex; flex-direction: column; gap: 22px; padding-left: 64px; }
+        .timeline::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(180deg, #4f6bff, #9b51e0, #ff7a45); opacity: 0.35; border-radius: 2px; }
+        .step { position: relative; }
+        .step-orb { position: absolute; left: -64px; top: 22px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: #fff; background: radial-gradient(circle at 30% 30%, #b8c8ff, #5b46e8 65%, #ff7d4d 130%); box-shadow: inset -3px -3px 8px rgba(0,0,0,0.25), 0 8px 18px rgba(91, 70, 232, 0.35); }
+        .step-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+        .step-head h3 { margin-bottom: 0; }
+        .step-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 10px; }
+        .step-cols h4 { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; }
+        .step-cols p { color: #343947; }
+        .prep { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+        .prep li { position: relative; padding-left: 22px; font-size: 0.95rem; color: #343947; }
+        .prep li::before { content: ""; position: absolute; left: 0; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff3bf, #ff922b 80%); }
+        .note { font-size: 0.82rem; color: var(--text-secondary); margin-top: 16px; }
+        @media (max-width: 920px) {
+            .timeline { padding-left: 52px; }
+            .timeline::before { left: 16px; }
+            .step-orb { left: -52px; width: 34px; height: 34px; font-size: 0.85rem; top: 20px; }
+            .step-cols, .prep { grid-template-columns: 1fr; gap: 14px; }
+        }
+        @media (max-width: 480px) { .nav-link-quiet { display: none; } .site-header .nav-right .pill-btn { padding-left: 16px; font-size: 0.78rem; } .site-header .logo { font-size: 1.1rem; } }
+    </style></head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="container">
+        <section class="page-hero">
+            <div class="crumbs"><a href="/">Главная</a> / Как мы работаем</div>
+            <h1 class="page-title">Как мы работаем</h1>
+            <p class="page-lead">Шесть понятных этапов от первого сообщения до поддержки после запуска. Сроки ориентировочные и зависят от объёма проекта.</p>
+        </section>
+
+        <section class="section">
+            <div class="timeline">
+                <article class="card step reveal">
+                    <div class="step-orb">1</div>
+                    <div class="step-head"><h3>Заявка</h3><span class="tag">ориентировочно 1 день</span></div>
+                    <p>Вы оставляете заявку на сайте или пишете нам напрямую. Мы отвечаем и договариваемся о времени короткого разговора.</p>
+                    <div class="step-cols">
+                        <div><h4>Что делает студия</h4><p>Отвечает на заявку, уточняет задачу в первом разговоре.</p></div>
+                        <div><h4>Что нужно от вас</h4><p>Имя, контакт и пара слов о проекте.</p></div>
+                    </div>
+                </article>
+                <article class="card step reveal">
+                    <div class="step-orb">2</div>
+                    <div class="step-head"><h3>Бриф и оценка</h3><span class="tag">ориентировочно 2-4 дня</span></div>
+                    <p>Собираем детали задачи, цели и ограничения, затем готовим оценку по объёму, срокам и стоимости.</p>
+                    <div class="step-cols">
+                        <div><h4>Что делает студия</h4><p>Проводит бриф, составляет оценку и план работ.</p></div>
+                        <div><h4>Что нужно от вас</h4><p>Ответы на вопросы брифа, примеры, которые нравятся, и ограничения по срокам.</p></div>
+                    </div>
+                </article>
+                <article class="card step reveal">
+                    <div class="step-orb">3</div>
+                    <div class="step-head"><h3>Концепция и прототип</h3><span class="tag">ориентировочно 1-2 недели</span></div>
+                    <p>Определяем структуру и логику страниц, показываем прототип и общее визуальное направление.</p>
+                    <div class="step-cols">
+                        <div><h4>Что делает студия</h4><p>Готовит структуру, прототип и варианты стиля.</p></div>
+                        <div><h4>Что нужно от вас</h4><p>Обратная связь по прототипу и выбор направления.</p></div>
+                    </div>
+                </article>
+                <article class="card step reveal">
+                    <div class="step-orb">4</div>
+                    <div class="step-head"><h3>Дизайн</h3><span class="tag">ориентировочно 1-4 недели</span></div>
+                    <p>Превращаем утверждённый прототип в готовые макеты для десктопа и мобильных устройств, при необходимости добавляем 3D-графику.</p>
+                    <div class="step-cols">
+                        <div><h4>Что делает студия</h4><p>Рисует макеты, подбирает типографику и цвета, готовит иллюстрации.</p></div>
+                        <div><h4>Что нужно от вас</h4><p>Тексты, материалы и согласование макетов в оговорённые сроки.</p></div>
+                    </div>
+                </article>
+                <article class="card step reveal">
+                    <div class="step-orb">5</div>
+                    <div class="step-head"><h3>Вёрстка и запуск</h3><span class="tag">ориентировочно 1-3 недели</span></div>
+                    <p>Верстаем утверждённые макеты, проверяем на разных устройствах и запускаем проект.</p>
+                    <div class="step-cols">
+                        <div><h4>Что делает студия</h4><p>Верстает, тестирует, исправляет замечания и помогает с запуском.</p></div>
+                        <div><h4>Что нужно от вас</h4><p>Доступ к хостингу и домену, проверка готового результата.</p></div>
+                    </div>
+                </article>
+                <article class="card step reveal">
+                    <div class="step-orb">6</div>
+                    <div class="step-head"><h3>Поддержка</h3><span class="tag">по договорённости</span></div>
+                    <p>После запуска остаёмся на связи: исправляем найденные недочёты и обсуждаем развитие проекта.</p>
+                    <div class="step-cols">
+                        <div><h4>Что делает студия</h4><p>Исправляет ошибки, вносит согласованные правки, консультирует.</p></div>
+                        <div><h4>Что нужно от вас</h4><p>Сообщать о замечаниях и новых задачах.</p></div>
+                    </div>
+                </article>
+            </div>
+            <p class="note">Сроки ориентировочные, точный план появляется после брифа.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section-heading">Что нужно подготовить</h2>
+            <div class="card reveal">
+                <ul class="prep">
+                    <li>Короткое описание проекта и целей</li>
+                    <li>Описание целевой аудитории</li>
+                    <li>Логотип и фирменные цвета, если они есть</li>
+                    <li>Тексты или хотя бы основные тезисы</li>
+                    <li>Фотографии и материалы о компании или продукте</li>
+                    <li>Примеры сайтов и интерфейсов, которые нравятся</li>
+                    <li>Контакт человека, который согласует этапы</li>
+                    <li>Доступы к домену и хостингу к этапу запуска</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cta-strip reveal">
+            <h2>Готовы начать, оставьте заявку и обсудим проект</h2>
+            <a class="pill-btn light" href="/contacts.html#order">Оставить заявку<span class="pill-btn-orb"></span></a>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="/site.js"></script>
+</body>
+</html>

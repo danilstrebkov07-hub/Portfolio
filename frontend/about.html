@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О студии — AETHER</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Студия AETHER: миссия, принципы работы, команда и подход к проектам.">
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .principle-num { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, #4f6bff, #ff7a45); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+        .team-card { text-align: center; }
+        .team-photo { width: 120px; height: 120px; border-radius: 28px; margin: 0 auto 18px; background: linear-gradient(135deg, rgba(79,107,255,0.18), rgba(255,122,69,0.18)); border: 1px dashed rgba(79,107,255,0.55); display: flex; align-items: center; justify-content: center; color: #3a4bb8; font-weight: 600; font-size: 0.9rem; }
+        .stub { display: inline-block; padding: 6px 14px; border: 1px dashed rgba(79,107,255,0.55); border-radius: 12px; background: rgba(79,107,255,0.06); color: #3a4bb8; font-weight: 600; font-size: 0.88rem; }
+        .team-role { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+        .mission { font-size: 1.15rem; line-height: 1.65; color: #343947; }
+        .link-arrow { display: inline-block; margin-top: 18px; color: var(--accent-blue); font-weight: 600; text-decoration: none; }
+        .link-arrow:hover { text-decoration: underline; }
+        .work-step { display: flex; gap: 18px; align-items: flex-start; }
+        .work-step .principle-num { flex-shrink: 0; margin-bottom: 0; }
+        @media (max-width: 920px) { .mission { font-size: 1.02rem; } }
+
+    </style>
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="container">
+        <section class="page-hero">
+            <div class="crumbs"><a href="/">Главная</a> / О студии</div>
+            <h1 class="page-title">О студии</h1>
+            <p class="page-lead">AETHER проектирует лендинги, интерфейсы и 3D-визуализацию для технологических команд и брендов.</p>
+        </section>
+
+        <section class="section reveal">
+            <h2 class="section-heading">Миссия</h2>
+            <div class="card"><p class="mission">Мы делаем цифровые продукты, которые выглядят современно и работают понятно. Наша цель: чтобы дизайн помогал бизнесу объяснять сложное простыми образами и вести людей к нужному действию.</p></div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-heading reveal">Принципы работы</h2>
+            <div class="grid-4">
+                <div class="card reveal"><div class="principle-num">1</div><h3>Смысл раньше формы</h3><p>Сначала разбираемся, что нужно продукту и его аудитории, и только потом выбираем визуальные решения.</p></div>
+                <div class="card reveal"><div class="principle-num">2</div><h3>Цельный язык</h3><p>Айдентика, интерфейс и 3D работают как единая система, а не как набор отдельных картинок.</p></div>
+                <div class="card reveal"><div class="principle-num">3</div><h3>Ясность</h3><p>Убираем лишнее. Хороший дизайн понятен с первого экрана и не требует объяснений.</p></div>
+                <div class="card reveal"><div class="principle-num">4</div><h3>Честная работа</h3><p>Говорим о сроках и возможностях прямо и показываем промежуточные результаты по ходу проекта.</p></div>
+                </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-heading reveal">Команда</h2>
+            <div class="grid-4">
+                <div class="card team-card reveal"><div class="team-photo">[фото]</div><div class="team-role">Руководитель студии</div><span class="stub">[имя]</span></div>
+                <div class="card team-card reveal"><div class="team-photo">[фото]</div><div class="team-role">Ведущий дизайнер</div><span class="stub">[имя]</span></div>
+                <div class="card team-card reveal"><div class="team-photo">[фото]</div><div class="team-role">Дизайнер интерфейсов</div><span class="stub">[имя]</span></div>
+                <div class="card team-card reveal"><div class="team-photo">[фото]</div><div class="team-role">3D-художник</div><span class="stub">[имя]</span></div>
+                </div>
+        </section>
+
+        <section class="section reveal">
+            <h2 class="section-heading">Чем мы занимаемся</h2>
+            <div class="grid-3">
+                <div class="card reveal"><h3>Веб-дизайн</h3><p>Лендинги и сайты, которые ведут посетителя к действию.</p></div>
+                <div class="card reveal"><h3>UX/UI-продукты</h3><p>Интерфейсы сервисов и приложений, дизайн-системы.</p></div>
+                <div class="card reveal"><h3>3D-визуализация</h3><p>Объёмная графика для брендов и продуктов.</p></div>
+                </div>
+            <a class="link-arrow" href="/services.html">Все услуги →</a>
+        </section>
+
+        <section class="section">
+            <h2 class="section-heading reveal">Как мы подходим к работе</h2>
+            <div class="grid-2">
+                <div class="card work-step reveal"><div class="principle-num">1</div><div><h3>Погружение</h3><p>Изучаем продукт, рынок и аудиторию до первого эскиза.</p></div></div>
+                <div class="card work-step reveal"><div class="principle-num">2</div><div><h3>Согласование</h3><p>Фиксируем задачи, этапы и критерии результата вместе с вами.</p></div></div>
+                <div class="card work-step reveal"><div class="principle-num">3</div><div><h3>Проработка</h3><p>Показываем промежуточные версии и учитываем ваши правки по ходу работы.</p></div></div>
+                <div class="card work-step reveal"><div class="principle-num">4</div><div><h3>Передача</h3><p>Готовим макеты и материалы так, чтобы разработка шла без вопросов.</p></div></div>
+                </div>
+        </section>
+
+        <section class="cta-strip reveal">
+            <h2>Расскажите о вашем проекте</h2>
+            <a class="pill-btn light" href="/contacts.html#order">Заказать проект<span class="pill-btn-orb"></span></a>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="/site.js"></script>
+</body>
+</html>

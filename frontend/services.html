@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги — AETHER</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Услуги студии AETHER: веб-дизайн лендингов и корпоративных сайтов, UX/UI-продукты, 3D-визуализация для сайтов и презентаций.">
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .svc-block { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: start; scroll-margin-top: 110px; margin-bottom: 26px; padding: 34px 36px; }
+        .svc-art { height: 200px; border-radius: 20px; background: linear-gradient(145deg, #eef0ff, #fff3ea); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .svc-art .orb-a { width: 86px; height: 86px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffd8be, #a57bff 55%, #5162ff 100%); box-shadow: 0 16px 30px rgba(114, 98, 255, 0.32); }
+        .svc-art .orb-b { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff3bf, #ff922b 80%); margin-left: -18px; margin-top: -50px; box-shadow: 0 12px 24px rgba(255, 146, 43, 0.3); }
+        .svc-art .phone { width: 78px; height: 124px; border-radius: 18px; background: linear-gradient(145deg, #6983ff, #9b6bff); transform: rotate(-14deg) skewY(5deg); box-shadow: -10px 16px 28px rgba(79, 107, 255, 0.32), inset 2px 2px 5px rgba(255,255,255,0.7); padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+        .svc-art .phone i { display: block; height: 12px; border-radius: 5px; background: rgba(255,255,255,0.55); }
+        .svc-art .phone b { display: block; flex: 1; border-radius: 8px; background: rgba(255,255,255,0.3); }
+        .svc-art .cube { width: 96px; height: 96px; border-radius: 24px; background: linear-gradient(145deg, #ffb48a, #ff7a45 55%, #9b51e0); transform: rotate(18deg); box-shadow: -12px 18px 30px rgba(255, 122, 69, 0.3), inset 3px 3px 8px rgba(255,255,255,0.6); }
+        .svc-art .cube-s { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #98b4ff 45%, #5b46e8); margin-left: -20px; margin-top: 70px; box-shadow: 0 10px 20px rgba(91, 70, 232, 0.3); }
+        .svc-body h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+        .svc-who { color: var(--text-secondary); margin-bottom: 18px; }
+        .svc-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; margin-bottom: 22px; }
+        .svc-cols h3 { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px; }
+        .svc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .svc-list li { position: relative; padding-left: 22px; font-size: 0.95rem; color: #343947; }
+        .svc-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #98b4ff 45%, #5b46e8); }
+        .svc-get { font-size: 0.95rem; color: #343947; }
+        .cta-strip .orb-deco { position: absolute; border-radius: 50%; z-index: 1; }
+        .cta-strip .od-1 { width: 120px; height: 120px; left: 6%; top: -30px; background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0.15)); opacity: 0.35; }
+        .cta-strip .od-2 { width: 80px; height: 80px; right: 8%; bottom: -20px; background: radial-gradient(circle at 30% 30%, #fff3bf, #ff922b); opacity: 0.5; }
+        @media (max-width: 920px) {
+            .svc-block { grid-template-columns: 1fr; padding: 24px 20px; gap: 22px; }
+            .svc-art { height: 170px; }
+            .svc-cols { grid-template-columns: 1fr; gap: 18px; }
+        }
+        @media (max-width: 480px) { .nav-link-quiet { display: none; } .site-header .nav-right .pill-btn { padding-left: 16px; font-size: 0.78rem; } .site-header .logo { font-size: 1.1rem; } }
+    </style></head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="container">
+        <section class="page-hero">
+            <div class="crumbs"><a href="/">Главная</a> / Услуги</div>
+            <h1 class="page-title">Услуги студии</h1>
+            <p class="page-lead">Три направления: сайты, интерфейсы продуктов и 3D-графика. Можно заказать одно направление или собрать проект из нескольких.</p>
+        </section>
+
+        <section class="section">
+            <article class="card svc-block reveal" id="web-design">
+                <div class="svc-art" aria-hidden="true"><div class="orb-a"></div><div class="orb-b"></div></div>
+                <div class="svc-body">
+                    <h2>Веб-дизайн</h2>
+                    <p class="svc-who">Для кого: для бизнеса, которому нужен лендинг под конкретное предложение или корпоративный сайт, который объясняет компанию и приводит заявки.</p>
+                    <div class="svc-cols">
+                        <div>
+                            <h3>Что входит</h3>
+                            <ul class="svc-list">
+                                <li>Анализ задачи и структура страницы или сайта</li>
+                                <li>Прототип ключевых экранов</li>
+                                <li>Дизайн десктопной и мобильной версий</li>
+                                <li>Текстовые блоки и заголовки по согласованной структуре</li>
+                                <li>Адаптивная вёрстка и запуск на вашем хостинге</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Что вы получаете</h3>
+                            <p class="svc-get">Готовый сайт или лендинг с аккуратной вёрсткой, файлы дизайна и короткую инструкцию, как вносить правки в тексты.</p>
+                        </div>
+                    </div>
+                    <a class="pill-btn" href="/contacts.html#order">Обсудить<span class="pill-btn-orb"></span></a>
+                </div>
+            </article>
+
+            <article class="card svc-block reveal" id="ux-ui">
+                <div class="svc-art" aria-hidden="true"><div class="phone"><i></i><b></b><i></i></div></div>
+                <div class="svc-body">
+                    <h2>UX/UI-продукты</h2>
+                    <p class="svc-who">Для кого: для команд, которые делают веб-сервис, личный кабинет или мобильное приложение и хотят понятный интерфейс без хаоса в экранах.</p>
+                    <div class="svc-cols">
+                        <div>
+                            <h3>Что входит</h3>
+                            <ul class="svc-list">
+                                <li>Разбор сценариев пользователей и карта экранов</li>
+                                <li>Кликабельный прототип для проверки логики</li>
+                                <li>Визуальный дизайн экранов и состояний</li>
+                                <li>Дизайн-система: цвета, типографика, компоненты</li>
+                                <li>Передача макетов разработчикам с описанием</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Что вы получаете</h3>
+                            <p class="svc-get">Структурированные макеты и дизайн-систему, по которым разработчики могут собирать продукт без постоянных уточнений.</p>
+                        </div>
+                    </div>
+                    <a class="pill-btn" href="/contacts.html#order">Обсудить<span class="pill-btn-orb"></span></a>
+                </div>
+            </article>
+
+            <article class="card svc-block reveal" id="3d">
+                <div class="svc-art" aria-hidden="true"><div class="cube"></div><div class="cube-s"></div></div>
+                <div class="svc-body">
+                    <h2>3D-визуализация</h2>
+                    <p class="svc-who">Для кого: для тех, кому нужны выразительные предметы и сцены для главного экрана сайта, рекламных материалов и презентаций.</p>
+                    <div class="svc-cols">
+                        <div>
+                            <h3>Что входит</h3>
+                            <ul class="svc-list">
+                                <li>Подбор стиля и референсов</li>
+                                <li>Моделирование предметов и сборка сцены</li>
+                                <li>Материалы, свет и композиция кадра</li>
+                                <li>Рендер в нужных размерах и форматах</li>
+                                <li>Версии для сайта и для презентации</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Что вы получаете</h3>
+                            <p class="svc-get">Набор готовых изображений в согласованном стиле, оптимизированных для веба, и исходные файлы сцены по договорённости.</p>
+                        </div>
+                    </div>
+                    <a class="pill-btn" href="/contacts.html#order">Обсудить<span class="pill-btn-orb"></span></a>
+                </div>
+            </article>
+        </section>
+
+        <section class="cta-strip reveal">
+            <span class="orb-deco od-1"></span><span class="orb-deco od-2"></span>
+            <h2>Расскажите о задаче, и мы предложим формат работы</h2>
+            <a class="pill-btn light" href="/contacts.html#order">Оставить заявку<span class="pill-btn-orb"></span></a>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="/site.js"></script>
+</body>
+</html>

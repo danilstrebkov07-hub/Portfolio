@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — AETHER</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Контакты студии AETHER: почта, Telegram и форма заявки. Отвечаем в течение 24 часов.">
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .contact-card { display: flex; flex-direction: column; gap: 6px; }
+        .contact-card .label { font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); text-transform: none; }
+        .contact-card .value { font-size: 1.1rem; font-weight: 700; word-break: break-word; }
+        .contact-card a.value { text-decoration: none; }
+        .contact-card a.value:hover { color: var(--accent-blue); }
+        .placeholder { display: inline-block; padding: 3px 12px; border-radius: 10px; background: #fff3e0; color: #b45309; border: 1px dashed #f59e0b; font-weight: 700; font-size: 1rem; }
+        .order-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; align-items: start; }
+        .steps { list-style: none; counter-reset: step; padding: 0; margin-top: 14px; }
+        .steps li { counter-increment: step; position: relative; padding: 0 0 18px 48px; color: var(--text-secondary); font-size: 0.95rem; }
+        .steps li strong { display: block; color: var(--text-primary); margin-bottom: 2px; }
+        .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: #14161f; color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
+        .order-form .pill-btn { margin-top: 18px; }
+        .order-form select.input { appearance: auto; }
+        .map-stub { min-height: 220px; border-radius: 22px; border: 2px dashed rgba(17, 19, 26, 0.18); background: repeating-linear-gradient(45deg, #fafbfe, #fafbfe 14px, #f1f3f9 14px, #f1f3f9 28px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+        .scroll-anchor { scroll-margin-top: 100px; }
+        @media (max-width: 920px) { .order-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main class="container">
+        <section class="page-hero">
+            <div class="crumbs"><a href="/">Главная</a> / Контакты</div>
+            <h1 class="page-title">Контакты</h1>
+            <p class="page-lead">Выберите удобный способ связи или оставьте заявку в форме ниже. Мы отвечаем в течение 24 часов.</p>
+        </section>
+
+        <section class="section">
+            <div class="grid-3 reveal">
+                <div class="card contact-card"><span class="label">Почта</span><a class="value" href="mailto:hello@aether.design">hello@aether.design</a></div>
+                <div class="card contact-card"><span class="label">Telegram</span><a class="value" href="https://t.me/aether_studio" target="_blank" rel="noopener">@aether_studio</a></div>
+                <div class="card contact-card"><span class="label">Телефон</span><span class="value"><span class="placeholder">[телефон]</span></span></div>
+                <div class="card contact-card"><span class="label">Адрес</span><span class="value"><span class="placeholder">[адрес]</span></span></div>
+                <div class="card contact-card"><span class="label">Часы работы</span><span class="value"><span class="placeholder">[часы работы]</span></span></div>
+            </div>
+        </section>
+
+        <section class="section scroll-anchor" id="order">
+            <h2 class="section-heading">Оставить заявку</h2>
+            <div class="order-grid">
+                <div class="card order-form reveal">
+                    <form data-lead-form data-message-prefix="Страница: Контакты" data-thanks="/thanks.html">
+                        <label class="field-label" for="f-name">Имя</label>
+                        <input class="input" type="text" id="f-name" name="name" autocomplete="name" maxlength="100">
+                        <label class="field-label" for="f-contact">Почта или Telegram</label>
+                        <input class="input" type="text" id="f-contact" name="contact" autocomplete="off" maxlength="200">
+                        <label class="field-label" for="f-type">Тип проекта</label>
+                        <select class="input" id="f-type" name="project_type">
+                            <option value="Лендинг">Лендинг</option>
+                            <option value="Сайт">Сайт</option>
+                            <option value="UX/UI-продукт">UX/UI-продукт</option>
+                            <option value="3D-визуализация">3D-визуализация</option>
+                            <option value="Другое">Другое</option>
+                        </select>
+                        <label class="field-label" for="f-message">О проекте</label>
+                        <textarea class="input" id="f-message" name="message" rows="5" maxlength="1900"></textarea>
+                        <input class="hp" type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <label class="consent"><input type="checkbox" name="consent"><span>Я согласен на <a href="/consent.html" target="_blank">обработку персональных данных</a> и ознакомлен с <a href="/privacy.html" target="_blank">политикой конфиденциальности</a></span></label>
+                        <button type="submit" class="pill-btn">Отправить заявку<span class="pill-btn-orb"></span></button>
+                    </form>
+                </div>
+                <div class="card reveal">
+                    <h3>Что будет после отправки</h3>
+                    <ol class="steps">
+                        <li><strong>Мы получаем заявку</strong>Читаем ваше описание и готовим уточняющие вопросы.</li>
+                        <li><strong>Отвечаем в течение 24 часов</strong>Пишем на указанный контакт и договариваемся об обсуждении.</li>
+                        <li><strong>Готовим оценку</strong>После брифа называем объём работ, этапы и стоимость.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-heading">Как нас найти</h2>
+            <div class="map-stub reveal"><span class="placeholder">[карта или схема проезда]</span></div>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="/site.js"></script>
+</body>
+</html>
